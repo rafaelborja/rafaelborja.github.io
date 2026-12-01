@@ -514,7 +514,7 @@
 
   // ---------- analytics: Google Analytics 4, loaded only after the reader accepts ----------
   // Empty GA_ID = no analytics and no banner. Nothing is requested from Google before "Accept".
-  var GA_ID = '';   // e.g. 'G-XXXXXXXXXX'
+  var GA_ID = 'G-DWEP9S34PR';   // GA4 web stream for rafaelborja.github.io
   (function(){
     if (!GA_ID || location.protocol === 'file:') return;
     var KEY = 'analytics-consent', choice = null;
