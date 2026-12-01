@@ -250,6 +250,13 @@ pre code{border:0;padding:0;background:none;font-size:inherit}
   padding:.45rem .9rem;display:flex;gap:.6rem}
 .box .hd .for{margin-left:auto;opacity:.7}
 .box .bd{padding:1rem .9rem}
+/* share box: end of an entry. Neutral chrome only, no semantic colour. */
+.share{margin:3rem 0 0}
+.share .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
+.share .bd > .acts:first-child{margin-top:0}
+.share .chipbtn{font-size:.8125rem;padding:.55rem .9rem;color:var(--text);border-color:var(--muted)}
+.share .chipbtn:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+@media print{.share{display:none}}
 .box p{margin:0;font-size:.9375rem}
 .box p + p{margin-top:.8rem}
 .box.key .bd p{font-size:1rem}

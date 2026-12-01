@@ -11,6 +11,7 @@
      figure .fig-body                          click to enlarge, INK sketch mode
      [data-meta]                               reading time and figure count
      .log .entry[data-tags][data-kind]         tag navigation on the home page
+     .share [data-copy]                        share box: copy the entry's link
 
    A page that uses none of these still works: nothing here is required.
    ============================================================ */
@@ -490,4 +491,23 @@
     window.addEventListener('hashchange', fromHash);
     fromHash();
   }
+
+  // ---------- share box: copy the entry's link ----------
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy]'); if (!b) return;
+    var url = b.getAttribute('data-copy') || location.href.split('#')[0];
+    var done = function(){
+      var was = b.textContent; b.textContent = 'Copied';
+      setTimeout(function(){ b.textContent = was; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, function(){});
+    } else {
+      var t = document.createElement('textarea'); t.value = url;
+      t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) done(); } catch (err) {}
+      document.body.removeChild(t);
+    }
+  });
 })();
