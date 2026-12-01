@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Rafael Borja</title>
+<meta name="description" content="Twenty-two years building systems for banks. I came up through the platforms behind some of the first production models; the hard part now is governing what runs.">
+<meta name="author" content="Rafael Borja">
+<link rel="canonical" href="https://rafaelborja.github.io/about.html">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About — Rafael Borja">
+<meta property="og:description" content="Twenty-two years building systems for banks, and notes on how AI gets governed. Montréal.">
+<meta property="og:url" content="https://rafaelborja.github.io/about.html">
+<meta property="og:image" content="https://rafaelborja.github.io/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="bar">
+  <div class="wrap">
+    <a class="home" href="index.html">RAFAEL BORJA</a>
+    <span class="sub">diário de bordo</span>
+    <span class="nav"><a href="index.html">Log</a><a href="about.html" aria-current="page">About</a></span>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="kicker">About</p>
+    <h1>Rafael Borja</h1>
+    <!-- PORTRAIT: when a photo exists, put it at assets/img/rafael.jpg and uncomment.
+    <img class="portrait" src="assets/img/rafael.jpg" alt="Rafael Borja" width="272" height="272">
+    -->
+    <p class="standfirst">Twenty-two years building systems for banks and trading firms. I came up through the platforms behind some of the first machine-learning models to reach production, when the hard part was getting a model to run at all. The hard part now is governing what runs, and that discipline is still being invented.</p>
+  </div>
+</header>
+
+<main class="wrap about">
+
+  <section>
+    <p class="eyebrow">Reference architecture</p>
+    <h2>Five layers, and one that crosses them all</h2>
+    <p class="muted">Most enterprise AI diagrams are org charts in disguise. This one is a decomposition: each band is a capability that needs an owner and a standard, not a product. Read it from the bottom.</p>
+
+    <div class="stack">
+      <div class="layers">
+        <div class="layer"><span class="n">01</span><div>
+          <h3>Data and identity</h3>
+          <p class="parts">lineage &middot; classification &middot; entitlements that follow the chunk &middot; identity for non-human actors</p>
+          <p class="claim">Nothing above this layer is auditable if this one is weak.</p></div></div>
+        <div class="layer"><span class="n">02</span><div>
+          <h3>Model access</h3>
+          <p class="parts">one gateway &middot; routing &middot; version pinning &middot; cost attribution &middot; provider swap</p>
+          <p class="claim">One gateway, not forty integrations &mdash; and the place concentration risk is actually managed.</p></div></div>
+        <div class="layer"><span class="n">03</span><div>
+          <h3>Agent runtime</h3>
+          <p class="parts">orchestration &middot; tool registry (MCP) &middot; memory and state &middot; autonomy boundaries &middot; approval gates</p>
+          <p class="claim">Unattended, human-in-the-loop, or never &mdash; decided per tool, not per project.</p></div></div>
+        <div class="layer"><span class="n">04</span><div>
+          <h3>Control plane</h3>
+          <p class="parts">guardrails &middot; evaluation &middot; tracing &middot; audit log &middot; cost caps &middot; kill switch</p>
+          <p class="claim">Built as a product, not bolted on as a review gate.</p></div></div>
+        <div class="layer"><span class="n">05</span><div>
+          <h3>Adoption</h3>
+          <p class="parts">paved roads &middot; reference implementations &middot; SDKs &middot; use-case registry &middot; federated architects</p>
+          <p class="claim">Architecture that isn't consumable doesn't exist.</p></div></div>
+      </div>
+      <div class="gov"><span>Governance</span></div>
+    </div>
+    <p class="muted">Intake, risk tiering, model inventory, independent validation, evidence. It is drawn sideways because it cuts every band rather than sitting on one &mdash; which is also why it fails when it is treated as a stage.</p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Position</p>
+    <h2>Where the control belongs</h2>
+    <p>When every team can call a frontier model, building the platform stops being the scarce skill. What becomes scarce is deciding what is allowed to run, and proving it afterwards to someone whose job is to doubt you.</p>
+    <p class="pull">The scalable control isn't more supervision. It's less capability. An agent that cannot move money needs nobody watching whether it moved money.</p>
+    <p>Which puts the work in three places. Authorization enforced at the resource rather than inside the agent. Approval bound to the specific action rather than the session. And the user's own identity carried to the endpoint, so the audit trail names a person rather than a service account. The long version is <a href="posts/what-if-my-ai-goes-rogue.html">What if my AI goes rogue?</a></p>
+  </section>
+
+  <section>
+    <p class="eyebrow">Selected work</p>
+    <h2>Where I came from</h2>
+    <div class="work">
+      <div class="item"><p class="when">2020 &mdash; 2022</p><div>
+        <h3>Developer platform ownership</h3>
+        <p>Owned the firm-wide development and environment platform at TS Imagine &mdash; shared infrastructure, toolchain, and enterprise single sign-on as a platform capability.</p></div></div>
+      <div class="item"><p class="when">2018 &mdash; 2020</p><div>
+        <h3>AI Center of Excellence platform</h3>
+        <p>Designed and ran the AWS and on-premises platform behind a sixteen-researcher machine-learning group &mdash; vendor selection, architecture, and the Python and PySpark pipelines that fed training and evaluation.</p></div></div>
+      <div class="item"><p class="when">2014 &mdash; 2018</p><div>
+        <h3>Content distribution at scale</h3>
+        <p>Architecture, engineering and operations for a high-availability distribution platform carrying ten million transactions a day for fifty-four internal client teams. Capacity raised four-fold through re-architecture.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Outside work</p>
+    <h2>The other half of the log</h2>
+    <p>A house that is slowly being automated, a small fleet of tools I build so that I do not have to do things twice, and four languages that get mixed up more often than I would like: English, French, Portuguese, Spanish. Notes on those turn up in <a href="index.html">the log</a> next to the professional ones.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Montr&eacute;al, Qu&eacute;bec. Opinions are mine, not my employer's.</p>
+    <div class="links">
+      <a href="index.html">Log</a>
+      <a href="https://www.linkedin.com/in/rafaelborja">LinkedIn</a>
+      <a href="https://github.com/rafaelborja">GitHub</a>
+      <a href="https://stackoverflow.com/users/779570">Stack Overflow</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>

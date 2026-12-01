@@ -1,0 +1,493 @@
+/* ============================================================
+   site.js — shared behaviour for every page. No dependencies, no build.
+
+   Every feature switches itself on from the markup it finds:
+
+     <body data-depth data-tier="architect">   depth switch, chooser, debug view
+     [data-for] / [data-not]                   audience tags (CSS does the hiding)
+     [data-variant="simple|full"]              two drawings of one figure
+     <ol id="in-short" hidden>                 the 30-second version
+     .gloss / .caveat                          glossary terms, caveat chips
+     figure .fig-body                          click to enlarge, INK sketch mode
+     [data-meta]                               reading time and figure count
+     .log .entry[data-tags][data-kind]         tag navigation on the home page
+
+   A page that uses none of these still works: nothing here is required.
+   ============================================================ */
+(function(){
+  'use strict';
+  var D = document, B = D.body;
+  function $(s, r){ return (r || D).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || D).querySelectorAll(s)); }
+  function el(html){ var t = D.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
+  function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function recall(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function words(node){ return (node.textContent.trim().match(/\S+/g) || []).length; }
+  function showModal(d){ if (typeof d.showModal === 'function'){ if (!d.open) d.showModal(); } else d.setAttribute('open',''); }
+  function closeModal(d){ if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open'); }
+  function backdropCloses(d, fn){ d.addEventListener('click', function(e){ if (e.target === d) fn(); }); }
+
+  var TIERS = ['business','architect','engineer'];
+  var NOTES = {
+    business:  'Plain language. Terms are explained where they appear.',
+    architect: 'Standards named, trade-offs argued. Dotted terms have definitions.',
+    engineer:  'Everything: clause detail, verbatim quotes, sourcing notes.'
+  };
+  var hasDepth = B.hasAttribute('data-depth');
+  var article = $('article');
+  var debugOn = function(){ return B.classList.contains('debug'); };
+  var tier = function(){ return B.getAttribute('data-tier') || ''; };
+
+  /* One rule decides everything: does this audience see this element? */
+  function seenBy(node, t){
+    for (var n = node; n && n !== B; n = n.parentNode){
+      if (!n.getAttribute) continue;
+      var f = n.getAttribute('data-for'), x = n.getAttribute('data-not'), v = n.getAttribute('data-variant');
+      if (f && f.trim().split(/\s+/).indexOf(t) === -1) return false;
+      if (x && x.trim().split(/\s+/).indexOf(t) > -1) return false;
+      if (v && ((v === 'simple') !== (t === 'business'))) return false;
+    }
+    return true;
+  }
+
+  /* Prose words this audience will actually read: no diagram labels, no hidden
+     figure variants, no popover text, glossary definitions only when inline. */
+  function proseWords(t){
+    if (!article) return 0;
+    var total = 0;
+    $$('article > .wrap > *').forEach(function(block){
+      if (!seenBy(block, t)) return;
+      var c = block.cloneNode(true);
+      $$('svg, .cav, .src, figcaption', c).forEach(function(x){ x.remove(); });
+      $$('[data-for],[data-not],[data-variant]', c).forEach(function(x){
+        var f = x.getAttribute('data-for'), n = x.getAttribute('data-not'), v = x.getAttribute('data-variant');
+        if ((f && f.split(/\s+/).indexOf(t) === -1) || (n && n.split(/\s+/).indexOf(t) > -1) ||
+            (v && ((v === 'simple') !== (t === 'business')))) x.remove();
+      });
+      if (t !== 'business') $$('.gloss .d', c).forEach(function(x){ x.remove(); });
+      total += words(c);
+    });
+    return total;
+  }
+  function figuresFor(t){
+    return $$('article figure').filter(function(f){ return seenBy(f, t); }).length;
+  }
+
+  /* ============================================================
+     Popovers: glossary terms and caveat chips
+     ============================================================ */
+  var glosses = $$('.gloss'), caveats = $$('.caveat');
+  function closeAllPops(){
+    glosses.concat(caveats).forEach(function(n){ n.classList.remove('open'); });
+  }
+  // keep a popover inside the viewport: measure, then nudge horizontally
+  function clamp(panel){
+    if (!panel) return;
+    panel.style.marginLeft = '0px';
+    var r = panel.getBoundingClientRect(), pad = 12, shift = 0;
+    if (!r.width) return;
+    if (r.left < pad) shift = pad - r.left;
+    else if (r.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - r.right;
+    if (shift) panel.style.marginLeft = Math.round(shift) + 'px';
+  }
+  function glossIsPopover(){ var t = tier(); return !debugOn() && t !== 'business' && t !== 'engineer'; }
+  function wirePopover(host, panelSel, enabled){
+    var panel = $(panelSel, host);
+    function toggle(e){
+      if (!enabled()) return;
+      if (panel && panel.contains(e.target)) return;      // clicks inside behave normally
+      if (e.target.closest && e.target.closest('button')) return; // a button has its own job
+      var was = host.classList.contains('open');
+      closeAllPops();
+      if (!was){ host.classList.add('open'); clamp(panel); }
+      e.stopPropagation();
+    }
+    host.addEventListener('click', toggle);
+    host.addEventListener('keydown', function(e){
+      if (e.target !== host) return;
+      if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(e); }
+    });
+    host.addEventListener('mouseenter', function(){ clamp(panel); });
+    host.addEventListener('focusin', function(){ clamp(panel); });
+  }
+  glosses.forEach(function(g){ wirePopover(g, '.d', glossIsPopover); });
+  caveats.forEach(function(c){
+    if (!$('button', c)) c.setAttribute('tabindex', '0');
+    wirePopover(c, '.cav', function(){ return true; });
+  });
+  function refreshGlossFocus(){
+    glosses.forEach(function(g){
+      if (glossIsPopover()) g.setAttribute('tabindex','0'); else g.removeAttribute('tabindex');
+    });
+  }
+  D.addEventListener('click', closeAllPops);
+  D.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeAllPops(); });
+  window.addEventListener('resize', closeAllPops);
+
+  /* ============================================================
+     Figures: caption chrome, zoom, motion, sketch
+     ============================================================ */
+  var ZOOM_ICON = '<span class="zoom" title="Click to enlarge" aria-hidden="true">' +
+    '<svg viewBox="0 0 16 16" focusable="false"><path d="M9.4 2.6h4v4M13.4 2.6 8.9 7.1M6.6 13.4h-4v-4M2.6 13.4 7.1 8.9" ' +
+    'fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var figures = $$('figure').filter(function(f){ return $('.fig-body', f); });
+
+  figures.forEach(function(f){
+    var cap = $('figcaption', f);
+    if (cap){
+      cap.appendChild(el(ZOOM_ICON));
+      if ($('[data-variant]', f)) cap.appendChild(el('<span class="tag" data-variant-tag></span>'));
+    }
+    $$('.fig-body', f).forEach(function(fb){
+      fb.setAttribute('role', 'button');
+      fb.setAttribute('tabindex', '0');
+      fb.setAttribute('aria-label', 'Enlarge this figure');
+      fb.addEventListener('click', function(e){ e.stopPropagation(); openZoom(f); });
+      fb.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openZoom(f); }
+      });
+    });
+  });
+
+  var zoomDlg = null;
+  function visibleMedia(f){
+    var all = $$('.fig-body svg, .fig-body img', f);
+    for (var i = 0; i < all.length; i++) if (all[i].getBoundingClientRect().width > 0) return all[i];
+    return all[0];
+  }
+  function openZoom(f){
+    var media = visibleMedia(f);
+    if (!media) return;
+    if (!zoomDlg){
+      zoomDlg = el('<dialog class="zoom-dlg" aria-label="Enlarged figure"><div class="hd"><span></span>' +
+                   '<button type="button">close</button></div><div class="zoom-body"></div></dialog>');
+      B.appendChild(zoomDlg);
+      $('button', zoomDlg).addEventListener('click', closeZoom);
+      backdropCloses(zoomDlg, closeZoom);
+      zoomDlg.addEventListener('close', function(){ $('.zoom-body', zoomDlg).innerHTML = ''; });
+    }
+    var body = $('.zoom-body', zoomDlg), cap = $('figcaption', f), txt = '';
+    body.innerHTML = '';
+    body.appendChild(media.cloneNode(true));
+    // the caption also holds the icon and tag chips; take only its own text
+    if (cap) for (var c = 0; c < cap.childNodes.length; c++){
+      if (cap.childNodes[c].nodeType === 3) txt += cap.childNodes[c].textContent;
+    }
+    $('.hd span', zoomDlg).textContent = txt.replace(/\s+/g, ' ').trim() || 'Figure';
+    showModal(zoomDlg);
+  }
+  function closeZoom(){ if (zoomDlg) closeModal(zoomDlg); }
+
+  // figures animate only while they are actually on screen
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ en.target.classList.toggle('inview', en.isIntersecting); });
+    }, { rootMargin: '-8% 0px' });
+    figures.forEach(function(f){ io.observe(f); });
+  } else figures.forEach(function(f){ f.classList.add('inview'); });
+
+  /* ---- sketch mode (INK) ---- */
+  var SKETCH_DEFS =
+    '<svg class="defs" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">' +
+    // userSpaceOnUse with an explicit region: a straight horizontal or vertical
+    // line has a zero-area bounding box, and objectBoundingBox would paint nothing
+    ['sketch|0.028|3|7|2.6|R|G', 'sketch2|0.045|2|23|1.6|R|G', 'sketch3|0.019|3|41|3.4|G|B'].map(function(s){
+      var p = s.split('|');
+      return '<filter id="' + p[0] + '" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" ' +
+        'x="-40" y="-40" width="1000" height="700">' +
+        '<feTurbulence type="fractalNoise" baseFrequency="' + p[1] + '" numOctaves="' + p[2] + '" seed="' + p[3] + '" result="n"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="n" scale="' + p[4] + '" xChannelSelector="' + p[5] + '" yChannelSelector="' + p[6] + '"/>' +
+        '</filter>';
+    }).join('') + '</svg>';
+  var inkBtn = null, twinsBuilt = false;
+  // Pencil is the second pass: clone every stroke once so each line is drawn
+  // twice. Arrowheads are left alone — a filled polygon drawn twice is a blob.
+  function buildTwins(){
+    if (twinsBuilt) return;
+    twinsBuilt = true;
+    B.insertBefore(el(SKETCH_DEFS), B.firstChild);
+    $$('.fig-body svg, .cav svg').forEach(function(svg){
+      $$('rect,line,path,circle', svg).forEach(function(s){
+        var twin = s.cloneNode(false);
+        twin.removeAttribute('id');
+        twin.setAttribute('class', ((s.getAttribute('class') || '') + ' ink-twin').trim());
+        s.parentNode.insertBefore(twin, s.nextSibling);
+      });
+    });
+  }
+  function setInk(on){
+    if (on) buildTwins();
+    B.classList.toggle('sketch', on);
+    if (inkBtn) inkBtn.setAttribute('aria-pressed', String(on));
+    store('ink', on ? '1' : '0');
+  }
+  var hasDrawings = !!$('.fig-body svg');
+
+  /* ============================================================
+     The 30-second version:  <ol id="in-short" hidden><li>…</li></ol>
+     ============================================================ */
+  var beats = $('#in-short'), shortDlg = null;
+  var FT_OPEN = 'That is the argument. The rest of the article is why it is true.';
+  var FT_DONE = "Time's up. You now know the argument. Everything else is evidence.";
+  if (beats){
+    var items = $$('li', beats);
+    items.forEach(function(li, i){ li.style.setProperty('--i', i); });
+    beats.style.setProperty('--slot', (30 / Math.max(items.length, 1)) + 's');
+    beats.removeAttribute('hidden');
+    beats.removeAttribute('id');
+    shortDlg = el('<dialog class="short" id="in-short" aria-label="The article in thirty seconds">' +
+      '<div class="hd"><span>The whole thing, in about 30 seconds</span><button type="button">close</button></div>' +
+      '<div class="tick"><i></i></div><div class="bd"></div><div class="ft"></div></dialog>');
+    B.appendChild(shortDlg);
+    var bd = $('.bd', shortDlg), ft = $('.ft', shortDlg), bar = $('.tick i', shortDlg);
+    bd.appendChild(beats);
+    ft.textContent = FT_OPEN;
+    var closeShort = function(){ beats.classList.remove('run'); closeModal(shortDlg); };
+    $('.hd button', shortDlg).addEventListener('click', closeShort);
+    backdropCloses(shortDlg, closeShort);
+    // hovering the list pauses everything, including the bar, so the footer
+    // can only change when the bar has genuinely finished
+    bd.addEventListener('mouseenter', function(){ shortDlg.classList.add('paused'); });
+    bd.addEventListener('mouseleave', function(){ shortDlg.classList.remove('paused'); });
+    bar.addEventListener('animationend', function(){ ft.textContent = FT_DONE; });
+
+    var openShort = function(){
+      ft.textContent = FT_OPEN;
+      shortDlg.classList.remove('paused');
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      beats.classList.remove('run'); void beats.offsetWidth; beats.classList.add('run');
+      showModal(shortDlg);
+    };
+    var standfirst = $('.standfirst');
+    if (standfirst){
+      var wrap = el('<span class="caveat"><button type="button" class="short-btn">' +
+        '<svg class="clk" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
+        '<path d="M8 4.3V8.1l2.7 1.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        'IN SHORT</button><span class="cav narrow"><b>in short</b><span class="l">The whole argument in about thirty seconds. ' +
+        'Read it first if you are deciding whether the rest earns your time, or last to check that it landed.</span></span></span>');
+      standfirst.appendChild(D.createTextNode(' '));
+      standfirst.appendChild(wrap);
+      $('button', wrap).addEventListener('click', function(e){ e.stopPropagation(); closeAllPops(); openShort(); });
+      wrap.addEventListener('mouseenter', function(){ clamp($('.cav', wrap)); });
+    }
+  }
+
+  /* ============================================================
+     Depth: bar, chooser, debug — only on pages with data-depth
+     ============================================================ */
+  var regNote = null, segBtns = {}, dbgPanel = null, dbgBtn = null, chooser = null;
+
+  function applyTier(t, writeHash){
+    if (TIERS.indexOf(t) === -1) t = 'architect';
+    B.setAttribute('data-tier', t);
+    TIERS.forEach(function(k){ if (segBtns[k]) segBtns[k].setAttribute('aria-pressed', String(k === t)); });
+    if (regNote) regNote.textContent = NOTES[t];
+    renderMeta();
+    $$('[data-variant-tag]').forEach(function(tag){
+      tag.textContent = debugOn() ? 'both shown' : (t === 'business' ? 'simplified' : 'full');
+    });
+    closeAllPops();
+    refreshGlossFocus();
+    if (writeHash){
+      try{ history.replaceState(null, '', '#' + t + (debugOn() ? '&debug' : '')); }catch(e){}
+    }
+  }
+  function renderMeta(){
+    var slot = $('[data-meta]');
+    if (!slot || !article) return;
+    var t = hasDepth ? tier() : 'architect';
+    var mins = Math.max(1, Math.round(proseWords(t) / 230)), n = figuresFor(t);
+    slot.textContent = mins + ' min read' + (n ? ' · ' + n + (n === 1 ? ' figure' : ' figures') : '');
+  }
+
+  // keep the reader's place: tiers differ in height, so anchor to the nearest
+  // heading above the fold rather than to a pixel offset
+  function anchorHeading(){
+    var best = null;
+    $$('article h2').forEach(function(h){
+      if (h.offsetParent !== null && h.getBoundingClientRect().top <= 130) best = h;
+    });
+    return best;
+  }
+  function restore(h){
+    if (!h || h.offsetParent === null) return;
+    requestAnimationFrame(function(){
+      window.scrollTo(0, h.getBoundingClientRect().top + window.scrollY - 100);
+    });
+  }
+
+  function buildDebugPanel(){
+    var blocks = $$('article > .wrap > *').filter(function(b){ return b.tagName !== 'H2'; });
+    var COL = { business:'#2B6CB0', architect:'#7C5CFF', engineer:'#2E9E5B' };
+    var html = '<tr><td colspan="2" style="color:var(--muted)">WHAT EACH AUDIENCE READS</td></tr>';
+    TIERS.forEach(function(t){
+      var seen = blocks.filter(function(b){ return seenBy(b, t); });
+      html += '<tr><td><span class="sw" style="background:' + COL[t] + '"></span>' + t +
+              '</td><td class="n">' + seen.length + ' blk<br>' + proseWords(t) + ' w</td></tr>';
+    });
+    var combos = {};
+    $$('article [data-for], article [data-not]').forEach(function(n){
+      var key = n.hasAttribute('data-for') ? 'for ' + n.getAttribute('data-for') : 'not ' + n.getAttribute('data-not');
+      combos[key] = (combos[key] || 0) + 1;
+    });
+    html += '<tr><td colspan="2" style="color:var(--muted);padding-top:.5rem">TAGS IN USE</td></tr>';
+    Object.keys(combos).sort().forEach(function(k){
+      html += '<tr><td>' + k + '</td><td class="n">' + combos[k] + '</td></tr>';
+    });
+    var spine = blocks.filter(function(b){ return !b.hasAttribute('data-for') && !b.hasAttribute('data-not'); }).length;
+    html += '<tr><td>(untagged — everyone)</td><td class="n">' + spine + '</td></tr>';
+    $('table', dbgPanel).innerHTML = html;
+  }
+  function setDebug(on){
+    B.classList.add('debug-avail');
+    B.classList.toggle('debug', on);
+    if (dbgBtn) dbgBtn.setAttribute('aria-pressed', String(on));
+    dbgPanel.hidden = !on;
+    if (on) buildDebugPanel();
+    applyTier(tier(), true);
+  }
+
+  function placeInk(parent, before){
+    if (!hasDrawings) return;
+    inkBtn = el('<button type="button" class="help ink-btn" aria-pressed="false" title="Draw the diagrams by hand, in pencil">INK</button>');
+    parent.insertBefore(inkBtn, before || null);
+    inkBtn.addEventListener('click', function(){ setInk(!B.classList.contains('sketch')); });
+  }
+
+  if (hasDepth){
+    var reg = el('<div class="reg"><div class="wrap"><span class="reg-label">Depth</span>' +
+      '<span class="seg" role="group" aria-label="Reading depth">' +
+      TIERS.map(function(t){ return '<button type="button" data-tier-btn="' + t + '" aria-pressed="false">' + t.toUpperCase() + '</button>'; }).join('') +
+      '</span><span class="reg-note"></span>' +
+      '<button type="button" class="help" data-help aria-label="Explain these options">?</button>' +
+      '<button type="button" class="help dbg-btn" aria-pressed="false">DEBUG</button></div></div>');
+    var mast = $('header.masthead');
+    if (mast) mast.parentNode.insertBefore(reg, mast.nextSibling); else B.insertBefore(reg, article);
+    regNote = $('.reg-note', reg);
+    dbgBtn = $('.dbg-btn', reg);
+    placeInk($('.wrap', reg), $('[data-help]', reg));
+    $$('[data-tier-btn]', reg).forEach(function(b){
+      var t = b.getAttribute('data-tier-btn');
+      segBtns[t] = b;
+      b.addEventListener('click', function(){
+        var h = anchorHeading();
+        applyTier(t, true); store('tier', t); restore(h);
+      });
+    });
+
+    chooser = el('<dialog class="chooser" aria-labelledby="chooser-h"><div class="hd">Before you start</div>' +
+      '<div class="bd"><h2 id="chooser-h">How do you want to read this?</h2>' +
+      '<p class="sub">One article, three resolutions. Each one <em>adds</em> to the last — nothing is rewritten and nothing contradicts. ' +
+      'You can change it at any point from the bar at the top.</p><div class="pick">' +
+      '<button type="button" data-pick="business"><span class="nm">BUSINESS</span>The argument and what it costs you. No standards numbers, no token formats. Terms are explained where they appear.</button>' +
+      '<button type="button" data-pick="architect"><span class="nm">ARCHITECT</span>Adds the standards by name, the design trade-offs and the full diagrams. Assumes you know the vocabulary.</button>' +
+      '<button type="button" data-pick="engineer"><span class="nm">ENGINEER</span>Adds clause-level detail, verbatim quotes, and the places where vendor documentation contradicts vendor marketing.</button>' +
+      '</div></div><div class="ft"><span>Your choice goes in the URL</span><button type="button" data-skip>just start reading →</button></div></dialog>');
+    B.appendChild(chooser);
+    var closeChooser = function(){ store('seen-chooser', '1'); closeModal(chooser); };
+    $$('[data-pick]', chooser).forEach(function(p){
+      p.addEventListener('click', function(){
+        var t = p.getAttribute('data-pick');
+        applyTier(t, true); store('tier', t); closeChooser();
+      });
+    });
+    $('[data-skip]', chooser).addEventListener('click', closeChooser);
+    chooser.addEventListener('close', function(){ store('seen-chooser', '1'); });
+    backdropCloses(chooser, closeChooser);
+    $('[data-help]', reg).addEventListener('click', function(){ showModal(chooser); });
+
+    dbgPanel = el('<div class="dbg-panel" hidden><div class="t"><span>AUDIENCE MAP</span>' +
+      '<button type="button" aria-label="Close">×</button></div><table></table>' +
+      '<div class="note">Every audience shown at once. Debug colours are chrome, not the article palette.</div></div>');
+    B.appendChild(dbgPanel);
+    $('button', dbgPanel).addEventListener('click', function(){ setDebug(false); });
+    dbgBtn.addEventListener('click', function(){ setDebug(!debugOn()); });
+    D.addEventListener('keydown', function(e){
+      // Shift+D anywhere reveals and toggles the authoring view
+      if (e.shiftKey && (e.key === 'D' || e.key === 'd') && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){
+        setDebug(!debugOn());
+      }
+    });
+    window.addEventListener('resize', function(){ if (!dbgPanel.hidden) buildDebugPanel(); });
+
+    // initial state: URL hash, then remembered choice, then architect
+    var hash = (location.hash || '').replace('#', ''), hashTier = null;
+    hash.split('&').forEach(function(p){ if (TIERS.indexOf(p) > -1) hashTier = p; });
+    var wantDebug = /(^|&)debug/.test(hash) || /[?&]debug/.test(location.search);
+    applyTier(hashTier || recall('tier') || 'architect', false);
+    if (wantDebug) setDebug(true);
+    // no imposed default on a first visit: ask. Returning readers keep their choice.
+    if (!recall('seen-chooser') && !hashTier && !wantDebug){
+      var ask = function(){ showModal(chooser); };
+      if (D.fonts && D.fonts.ready) D.fonts.ready.then(ask); else window.addEventListener('load', ask);
+    }
+    window.addEventListener('hashchange', function(){
+      var t = null;
+      (location.hash || '').replace('#', '').split('&').forEach(function(p){ if (TIERS.indexOf(p) > -1) t = p; });
+      if (t) applyTier(t, false);
+    });
+  } else {
+    var barWrap = $('.bar .wrap');
+    if (barWrap) placeInk(barWrap, null);
+    renderMeta();
+    refreshGlossFocus();
+  }
+  if (hasDrawings) setInk(recall('ink') === '1');
+
+  /* ============================================================
+     Home: navigate the log by kind and by tag.   #tag=agentic-ai   #kind=essay
+     ============================================================ */
+  var log = $('.log'), filterBar = $('.filter .wrap');
+  if (log && filterBar){
+    var entries = $$('.entry', log), tagCount = {}, kindCount = {};
+    entries.forEach(function(en){
+      (en.getAttribute('data-tags') || '').split(/\s+/).filter(Boolean).forEach(function(t){ tagCount[t] = (tagCount[t] || 0) + 1; });
+      var k = en.getAttribute('data-kind'); if (k) kindCount[k] = (kindCount[k] || 0) + 1;
+    });
+    var chip = function(filter, label, n){
+      return '<button type="button" class="chipbtn" data-filter="' + filter + '" aria-pressed="false">' + label +
+             (n ? '<span class="n">' + n + '</span>' : '') + '</button>';
+    };
+    var html = '<span class="lbl">Show</span>' + chip('all', 'everything', entries.length);
+    Object.keys(kindCount).sort().forEach(function(k){ html += chip('kind:' + k, k + 's', kindCount[k]); });
+    html += '<span class="sep" aria-hidden="true"></span>';
+    Object.keys(tagCount).sort(function(a, b){ return tagCount[b] - tagCount[a] || a.localeCompare(b); })
+      .forEach(function(t){ html += chip('tag:' + t, t, tagCount[t]); });
+    filterBar.innerHTML = html;
+    // a filter bar over one or two entries looks like an empty shop; it appears
+    // by itself once there is something to filter
+    if (entries.length < 3) filterBar.parentNode.hidden = true;
+    var empty = el('<li class="empty" hidden>Nothing filed under that yet.</li>');
+    log.appendChild(empty);
+
+    var applyFilter = function(f, write){
+      var parts = f.split(':'), shown = 0;
+      entries.forEach(function(en){
+        var ok = f === 'all' ||
+          (parts[0] === 'kind' && en.getAttribute('data-kind') === parts[1]) ||
+          (parts[0] === 'tag' && (' ' + (en.getAttribute('data-tags') || '') + ' ').indexOf(' ' + parts[1] + ' ') > -1);
+        en.hidden = !ok; if (ok) shown++;
+      });
+      empty.hidden = shown > 0;
+      $$('.chipbtn', filterBar).forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === f)); });
+      if (write){ try{ history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f.replace(':', '=')); }catch(e){} }
+    };
+    var fromHash = function(){
+      var m = (location.hash || '').match(/^#(tag|kind)=([\w-]+)$/);
+      applyFilter(m ? m[1] + ':' + m[2] : 'all', false);
+    };
+    filterBar.addEventListener('click', function(e){
+      var b = e.target.closest('.chipbtn'); if (!b) return;
+      var f = b.getAttribute('data-filter');
+      applyFilter(b.getAttribute('aria-pressed') === 'true' ? 'all' : f, true);
+    });
+    // tag links inside entries filter in place rather than reloading
+    log.addEventListener('click', function(e){
+      var a = e.target.closest('.tags a'); if (!a) return;
+      var m = (a.getAttribute('href') || '').match(/#tag=([\w-]+)$/);
+      if (m){ e.preventDefault(); applyFilter('tag:' + m[1], true); window.scrollTo(0, filterBar.getBoundingClientRect().top + window.scrollY - 8); }
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  }
+})();

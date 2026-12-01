@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael Borja — diário de bordo</title>
+<meta name="description" content="A ship's log. Notes on how AI gets governed in places that answer to a regulator, plus home automation, tooling and the occasional loose thought. Montréal.">
+<meta name="author" content="Rafael Borja">
+<link rel="canonical" href="https://rafaelborja.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rafael Borja — diário de bordo">
+<meta property="og:description" content="A ship's log. Notes on how AI gets governed in places that answer to a regulator, plus home automation, tooling and the occasional loose thought.">
+<meta property="og:url" content="https://rafaelborja.github.io/">
+<meta property="og:image" content="https://rafaelborja.github.io/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<nav class="bar">
+  <div class="wrap">
+    <a class="home" href="index.html">RAFAEL BORJA</a>
+    <span class="sub">diário de bordo</span>
+    <span class="nav"><a href="index.html" aria-current="page">Log</a><a href="about.html">About</a></span>
+  </div>
+</nav>
+
+<header class="home-intro">
+  <div class="wrap">
+    <h1>Rafael Borja</h1>
+    <p class="sub">diário de bordo &middot; a ship's log &middot; Montr&eacute;al</p>
+    <p class="lede">What I worked out, written down because it was worth working out. A good part of it is about <strong>how AI gets governed in places that answer to a regulator</strong>: I came up through the platforms behind some of the first models to reach production, and governance is the part still being invented. The rest is home automation, the tools I build for myself, and the occasional thought that did not fit anywhere else. The tags tell you which is which.</p>
+  </div>
+</header>
+
+<!-- site.js builds the filter chips from the entries below -->
+<div class="filter"><div class="wrap"></div></div>
+
+<main class="wrap">
+  <!--
+    THE LOG. Newest first. One <li class="entry"> per published piece.
+      data-kind   essay | note | build | thought
+      data-tags   space-separated, lowercase, hyphenated; reuse existing tags
+    Each tag link is  index.html#tag=<tag>  so it also works from inside a post.
+  -->
+  <ol class="log">
+
+    <li class="entry featured" data-kind="essay" data-tags="agentic-ai security architecture regulated-industries">
+      <p class="meta"><span>Latest &middot; essay</span><span>20 November 2026</span><span>8 to 18 min, depending how deep you go</span></p>
+      <h2><a href="posts/what-if-my-ai-goes-rogue.html">What if my AI goes rogue?</a></h2>
+      <a class="art" href="posts/what-if-my-ai-goes-rogue.html"><img src="assets/og/what-if-my-ai-goes-rogue.png" width="1200" height="627" alt="A framed portrait of a smiling robot in a tie, with a plaque reading Employee of the Month. Beside it: Can't be fired. Can't be sued. Has your keys?"></a>
+      <p class="hook">Why would you trust an imitation of an employee more than the employee?</p>
+      <p class="desc">An AI agent has the competence of a new hire and none of the accountability: it cannot be fired, sued or prosecuted, and when it gets something wrong the name on the paperwork is yours. On why authorization cannot live inside the agent, why almost every framework puts it there anyway, and the twenty-year-old plumbing that fixes it. Readable as business, architect or engineer.</p>
+      <p class="tags"><a href="index.html#tag=agentic-ai">agentic-ai</a><a href="index.html#tag=security">security</a><a href="index.html#tag=architecture">architecture</a><a href="index.html#tag=regulated-industries">regulated-industries</a></p>
+    </li>
+
+  </ol>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Written in Montr&eacute;al, in English, sometimes thinking in Portuguese or French. Opinions are mine, not my employer's.</p>
+    <div class="links">
+      <a href="about.html">About</a>
+      <a href="https://www.linkedin.com/in/rafaelborja">LinkedIn</a>
+      <a href="https://github.com/rafaelborja">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
