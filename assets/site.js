@@ -527,6 +527,41 @@
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
       document.head.appendChild(s);
+      trackReading();
+    }
+    // Which sections get read: one 'section_read' event per section the reader stayed in
+    // for 5 seconds or more (section id, title, depth, seconds), and 'article_end' at the bottom.
+    function trackReading(){
+      var art = document.querySelector('article');
+      if (!art || !('IntersectionObserver' in window)) return;
+      var depth = function(){ return document.body.getAttribute('data-tier') || 'none'; };
+      var marks = [].slice.call(art.querySelectorAll('h2[id]'));
+      var end = document.querySelector('.share') || document.querySelector('.sources');
+      if (end) marks.push(end);
+      var cur = { id: 'intro', title: 'Introduction' }, t0 = Date.now(), sent = {}, ended = false;
+      function close(){
+        if (!cur) return;
+        var secs = Math.min(Math.round((Date.now() - t0) / 1000), 900);
+        if (secs >= 5 && !sent[cur.id]){
+          sent[cur.id] = 1;
+          window.gtag('event', 'section_read', { section: cur.id, section_title: cur.title, depth: depth(), seconds: secs });
+        }
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          if (cur && cur.el === el) return;
+          close();
+          if (el.tagName === 'H2'){
+            cur = { el: el, id: el.id, title: el.textContent.replace(/^\s*\d+\s*/, '').trim() }; t0 = Date.now();
+          } else {
+            cur = null;
+            if (!ended){ ended = true; window.gtag('event', 'article_end', { depth: depth() }); }
+          }
+        });
+      }, { rootMargin: '0px 0px -40% 0px' });
+      marks.forEach(function(m){ io.observe(m); });
     }
     if (choice === 'yes') { load(); return; }
     if (choice === 'no' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
