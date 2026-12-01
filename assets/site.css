@@ -254,8 +254,14 @@ pre code{border:0;padding:0;background:none;font-size:inherit}
 .share{margin:3rem 0 0}
 .share .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
 .share .bd > .acts:first-child{margin-top:0}
-.share .chipbtn{font-size:.8125rem;padding:.55rem .9rem;color:var(--text);border-color:var(--muted)}
-.share .chipbtn:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+.share .chipbtn,.consent .chipbtn{font-size:.8125rem;padding:.55rem .9rem;color:var(--text);border-color:var(--muted)}
+.share .chipbtn:hover,.consent .chipbtn:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
+/* consent bar: shown only when analytics is configured and the reader has not chosen yet */
+.consent{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--raised);border-top:1px solid var(--text);padding:.9rem 0}
+.consent .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.2rem}
+.consent p{margin:0;font-size:.875rem;flex:1 1 16rem}
+.consent .acts{display:flex;gap:.6rem;flex:0 0 auto}
+@media print{.consent{display:none}}
 @media print{.share{display:none}}
 .box p{margin:0;font-size:.9375rem}
 .box p + p{margin-top:.8rem}

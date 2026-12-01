@@ -12,6 +12,7 @@
      [data-meta]                               reading time and figure count
      .log .entry[data-tags][data-kind]         tag navigation on the home page
      .share [data-copy]                        share box: copy the entry's link
+     GA_ID (in this file)                      analytics, only after the reader accepts
 
    A page that uses none of these still works: nothing here is required.
    ============================================================ */
@@ -510,4 +511,37 @@
       document.body.removeChild(t);
     }
   });
+
+  // ---------- analytics: Google Analytics 4, loaded only after the reader accepts ----------
+  // Empty GA_ID = no analytics and no banner. Nothing is requested from Google before "Accept".
+  var GA_ID = '';   // e.g. 'G-XXXXXXXXXX'
+  (function(){
+    if (!GA_ID || location.protocol === 'file:') return;
+    var KEY = 'analytics-consent', choice = null;
+    try { choice = localStorage.getItem(KEY); } catch (e) {}
+    function load(){
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){ window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+      document.head.appendChild(s);
+    }
+    if (choice === 'yes') { load(); return; }
+    if (choice === 'no' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+    var bar = document.createElement('div');
+    bar.className = 'consent'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Visit counting');
+    bar.innerHTML = '<div class="wrap"><p>May this site count your visit with Google Analytics? It sets cookies. Nothing loads unless you accept.</p>' +
+      '<p class="acts"><button class="chipbtn" type="button" data-consent="yes">Accept</button>' +
+      '<button class="chipbtn" type="button" data-consent="no">Decline</button></p></div>';
+    bar.addEventListener('click', function(e){
+      var b = e.target.closest('[data-consent]'); if (!b) return;
+      var v = b.getAttribute('data-consent');
+      try { localStorage.setItem(KEY, v); } catch (err) {}
+      bar.parentNode.removeChild(bar);
+      if (v === 'yes') load();
+    });
+    document.body.appendChild(bar);
+  })();
 })();
