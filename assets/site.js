@@ -13,6 +13,7 @@
      .log .entry[data-tags][data-kind]         tag navigation on the home page
      .share [data-copy]                        share box: copy the entry's link
      GA_ID (in this file)                      analytics, only after the reader accepts
+     <body data-register="family">             family register: white page, hand-drawn figures by default
 
    A page that uses none of these still works: nothing here is required.
    ============================================================ */
@@ -217,11 +218,11 @@
       });
     });
   }
-  function setInk(on){
+  function setInk(on, keep){
     if (on) buildTwins();
     B.classList.toggle('sketch', on);
     if (inkBtn) inkBtn.setAttribute('aria-pressed', String(on));
-    store('ink', on ? '1' : '0');
+    if (keep !== false) store('ink', on ? '1' : '0');
   }
   var hasDrawings = !!$('.fig-body svg');
 
@@ -434,7 +435,11 @@
     renderMeta();
     refreshGlossFocus();
   }
-  if (hasDrawings) setInk(recall('ink') === '1');
+  if (hasDrawings){
+    // A reader's own choice wins. With none, family pages are drawn by hand and the rest are precise.
+    var inkPref = recall('ink');
+    setInk(inkPref === '1' || (inkPref !== '0' && B.getAttribute('data-register') === 'family'), false);
+  }
 
   /* ============================================================
      Home: navigate the log by kind and by tag.   #tag=agentic-ai   #kind=essay

@@ -424,6 +424,11 @@ footer .links{margin-top:1.2rem;display:flex;gap:1.4rem;flex-wrap:wrap;
   .entry .art:hover img{transform:scale(1.012)}
 }
 .entry.featured h2{font-size:1.75rem}
+.entry .lang{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;margin-left:.6rem;white-space:nowrap}
+/* a family entry in the log: handwriting and a yellow label, so it cannot be mistaken for work */
+.entry[data-register="family"] h2{font-family:"Caveat","Public Sans",system-ui,cursive;font-size:2.1rem;letter-spacing:0;line-height:1.05}
+.entry[data-register="family"] .meta span:first-child{background:#FFE066;color:#1F2A37;padding:.1rem .5rem;border-radius:999px}
+.entry[data-register="family"] .art img{border:2px solid var(--rule);border-radius:14px}
 .entry:last-of-type{border-bottom:0}
 .filter[hidden] + main .log{padding-top:0}
 .home-intro{border-bottom:1px solid var(--rule)}
@@ -518,3 +523,33 @@ body.debug article > .wrap > p:not([data-for]):not([data-not]){
   a{text-decoration:none}
   .sources a::after{content:" <" attr(href) ">";font-size:.8em;word-break:break-all}
 }
+
+/* ---------- family register ----------
+   Kids, family and home entries: <body data-register="family">. A white page, coloured pencil
+   and handwriting, light in every colour scheme. Its colours are its own: the two semantic
+   colours of the professional register are not used here. The page must link the Caveat font. */
+body[data-register="family"]{
+  --surface:#FFFFFF; --raised:#FFFFFF; --text:#1F2A37; --muted:#5A6672; --rule:#DCE6EC;
+  --pen:#2456A6; --leaf:#2F7A45; --sun:#FFE066;
+  --hand:"Caveat","Public Sans",system-ui,cursive;
+  color-scheme:light;
+}
+body[data-register="family"] .bar{border-bottom:4px solid var(--sun)}
+body[data-register="family"] .kicker{color:var(--leaf)}
+body[data-register="family"] .masthead h1{font-family:var(--hand);font-size:clamp(2.8rem,10.5vw,4.4rem);line-height:.98;letter-spacing:0}
+body[data-register="family"] .standfirst{color:var(--text)}
+body[data-register="family"] article h2{font-family:var(--hand);font-size:2.15rem;letter-spacing:0;line-height:1.05;
+  display:flex;align-items:center;gap:.65rem}
+body[data-register="family"] article h2 .num{display:inline-grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;
+  border-radius:50%;background:var(--sun);color:var(--text);font-size:.8125rem;letter-spacing:0;margin:0}
+body[data-register="family"] article :is(p,li) a{color:var(--pen)}
+body[data-register="family"] article strong{background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 94%,transparent 94%)}
+body[data-register="family"] figure,
+body[data-register="family"] .box{border:2px solid var(--rule);border-radius:14px;overflow:hidden}
+body[data-register="family"] figure.hero{border:2px solid var(--rule)}
+body[data-register="family"] figure:not(.hero):not(.photo) .fig-body{
+  background-image:linear-gradient(#EEF3F6 1px,transparent 1px),linear-gradient(90deg,#EEF3F6 1px,transparent 1px);
+  background-size:22px 22px}
+body[data-register="family"] figure.photo img{filter:none}   /* family photographs stay in colour */
+body[data-register="family"] .tags a{border-radius:999px;padding:.15rem .6rem}
+body[data-register="family"] footer{background:var(--surface)}
