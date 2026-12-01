@@ -115,7 +115,17 @@
 
   <p>We started indoors, with a protractor printed on paper and a tape measure to check the answers. A bottle on the table: it worked. Then the table. Then the door.</p>
 
-  <h2 id="the-instrument"><span class="num">05</span>The instrument</h2>
+  <p>Then outside, with a clinometer: you aim it at the top of something tall, and a pointer that hangs straight down shows the angle. Ours is 3D-printed, from a <a href="https://makerworld.com/models/2937440">classroom design by ORLO FORGE</a>. How it works, and how the first print went wrong, is in the <a href="#making-of">making-of</a> at the end.</p>
+
+  <h2 id="measuring-everything"><span class="num">05</span>Now he measures everything</h2>
+
+  <p>He now wants the height of everything he sees, the Olympic Stadium included.</p>
+
+  <h2 id="making-of" class="part">Making of</h2>
+
+  <p class="part-note">The story ends here. What follows is for whoever wants to build one: how the instrument works, what went wrong with the first print, and where the files are.</p>
+
+  <h2 id="the-instrument"><span class="num">06</span>How the instrument works</h2>
 
   <p>The hard part is measuring the angle. A clinometer does it: you sight along it, and a weight that always hangs straight down shows how far you have tilted. A sheet of paper, a string and a weight are enough.</p>
 
@@ -125,7 +135,11 @@
     <p class="fig-note">Tilt the tube up by &theta; and the scale tilts with it. The pointer does not, so it lands on &theta;.</p>
   </figure>
 
-  <p>We also 3D-printed one, starting from a classroom design by ORLO FORGE. The first print was too small: it only really read 10, 20, 30. So I changed the design. It is now twice the size, with a mark every 5&deg; between the tens.</p>
+  <h2 id="the-print"><span class="num">07</span>The first print was too small</h2>
+
+  <p>We started from a classroom design by ORLO FORGE. The first print failed outside in two ways: the scale was so small that it only really read 10, 20, 30, and the tip of the pointer covered the number it was pointing at.</p>
+
+  <p>So I changed the design. The scale is now twice the size, and the numbers sit out of the pointer&rsquo;s reach. The first redraw also had small marks between the main ones; they made it confusing, so they went. One mark every 5&deg; between the tens is enough.</p>
 
   <figure>
     <figcaption>Fig 4 &mdash; the redesign after the first field test</figcaption>
@@ -140,7 +154,9 @@
     </div>
   </div>
 
-  <h2 id="the-ai-part"><span class="num">06</span>Made with an AI assistant</h2>
+  <p>Next, the back of the instrument gets the tangent table, so the whole method fits in his hand.</p>
+
+  <h2 id="the-ai-part"><span class="num">08</span>Made with an AI assistant</h2>
 
   <p>I did the redesign at home with Claude, an AI assistant, in a loop. I said what we needed. It drew, and wrote the code that shaped the model. We printed and tested. What failed became the next request, such as this one, translated: &ldquo;The device only measures round angles (10, 20, 30). [&hellip;] Let&rsquo;s make the scale part bigger (at least double).&rdquo; It was not magic: one attempt cut straight through the plate. But it turned a field test into a better instrument in an evening.</p>
 
@@ -148,10 +164,6 @@
     <figcaption>Fig 5 &mdash; the loop</figcaption>
     <div class="fig-body"><svg viewBox="0 0 640 190" role="img" aria-label="The loop: we ask, the AI designs and adjusts, the printer prints, the test outside produces the next request" ><rect x="10" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="76.0" y="68.5" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">me + my son</text><text x="76.0" y="83.5" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">what we need</text><rect x="172" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="238.0" y="61.0" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">AI (Claude)</text><text x="238.0" y="76.0" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">research, design,</text><text x="238.0" y="91.0" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">code, slicer</text><rect x="334" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="400.0" y="68.5" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">printer</text><text x="400.0" y="83.5" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">Bambu P2S</text><rect x="496" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="562.0" y="68.5" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">test outside</text><text x="562.0" y="83.5" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">tape + tree</text><line x1="146.0" y1="72.0" x2="166.0" y2="72.0" stroke="currentColor" stroke-width="1.2"/><polygon points="170.0,72.0 162.0,68.4 162.0,75.6" fill="currentColor"/><line x1="308.0" y1="72.0" x2="328.0" y2="72.0" stroke="currentColor" stroke-width="1.2"/><polygon points="332.0,72.0 324.0,68.4 324.0,75.6" fill="currentColor"/><line x1="470.0" y1="72.0" x2="490.0" y2="72.0" stroke="currentColor" stroke-width="1.2"/><polygon points="494.0,72.0 486.0,68.4 486.0,75.6" fill="currentColor"/><path d="M 562.0 106 L 562.0 144 L 76.0 144 L 76.0 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="76.0,108.0 72.4,116.0 79.6,116.0" fill="currentColor"/><text x="319.0" y="162.0" font-family="Roboto Mono, monospace" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">"it only reads 10, 20, 30" → next version</text></svg></div>
   </figure>
-
-  <h2 id="measuring-everything"><span class="num">07</span>Now he measures everything</h2>
-
-  <p>He now wants the height of everything he sees, the Olympic Stadium included. Next, the back of the instrument gets the tangent table, so the whole method fits in his hand.</p>
 
 </div>
 </article>

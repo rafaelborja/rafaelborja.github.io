@@ -115,7 +115,17 @@
 
   <p>Começamos dentro de casa, com um transferidor impresso em papel e uma fita métrica para conferir as respostas. Uma garrafa em cima da mesa: deu certo. Depois a mesa. Depois a porta.</p>
 
-  <h2 id="the-instrument"><span class="num">05</span>O instrumento</h2>
+  <p>Depois, na rua, com um clinômetro: você mira no topo de uma coisa alta, e uma seta que fica sempre na vertical mostra o ângulo. O nosso é impresso em 3D, a partir de um <a href="https://makerworld.com/models/2937440">modelo de sala de aula da ORLO FORGE</a>. Como ele funciona, e como a primeira impressão deu errado, está no <a href="#making-of">como foi feito</a>, no fim.</p>
+
+  <h2 id="measuring-everything"><span class="num">05</span>Agora ele mede tudo</h2>
+
+  <p>Agora ele quer a altura de tudo o que vê, até do Estádio Olímpico.</p>
+
+  <h2 id="making-of" class="part">Como foi feito</h2>
+
+  <p class="part-note">A história termina aqui. O que vem agora é para quem quer fazer o seu: como o instrumento funciona, o que deu errado na primeira impressão e onde estão os arquivos.</p>
+
+  <h2 id="the-instrument"><span class="num">06</span>Como o instrumento funciona</h2>
 
   <p>A parte difícil é medir o ângulo. O clinômetro faz isso: você mira por ele, e um peso que fica sempre na vertical mostra o quanto você inclinou. Uma folha de papel, um barbante e um peso bastam.</p>
 
@@ -125,7 +135,11 @@
     <p class="fig-note">Incline o tubo &theta; para cima e a escala inclina junto. A seta não, então ela cai em &theta;.</p>
   </figure>
 
-  <p>Também imprimimos um em 3D, a partir de um modelo de sala de aula da ORLO FORGE. A primeira impressão ficou pequena demais: só dava para ler 10, 20, 30. Então mudei o projeto. Agora tem o dobro do tamanho, com uma marca a cada 5° entre as dezenas.</p>
+  <h2 id="the-print"><span class="num">07</span>A primeira impressão ficou pequena</h2>
+
+  <p>Partimos de um modelo de sala de aula da ORLO FORGE. A primeira impressão falhou na rua de dois jeitos: a escala era tão pequena que só dava para ler 10, 20, 30, e a ponta da seta cobria o número para o qual apontava.</p>
+
+  <p>Então mudei o projeto. A escala agora tem o dobro do tamanho, e os números ficam fora do alcance da seta. O primeiro redesenho também tinha marquinhas entre as principais; deixavam tudo confuso, então saíram. Uma marca a cada 5° entre as dezenas basta.</p>
 
   <figure>
     <figcaption>Fig 4 &mdash; o redesenho depois do primeiro teste de campo</figcaption>
@@ -140,7 +154,9 @@
     </div>
   </div>
 
-  <h2 id="the-ai-part"><span class="num">06</span>Feito com um assistente de IA</h2>
+  <p>Em seguida, o verso do instrumento ganha a tabela de tangentes, para o método inteiro caber na mão dele.</p>
+
+  <h2 id="the-ai-part"><span class="num">08</span>Feito com um assistente de IA</h2>
 
   <p>Fiz o redesenho em casa com o Claude, um assistente de IA, num ciclo. Eu dizia o que precisávamos. Ele desenhava e escrevia o código que dava forma ao modelo. Imprimíamos e testávamos. O que falhava virava o próximo pedido, como este: &ldquo;O aparelho só mede ângulos redondos (10, 20, 30). [&hellip;] Vamos aumentar a parte da escala (pelo menos o dobro).&rdquo; Não foi mágica: uma tentativa atravessou a placa inteira. Mas transformou um teste de campo num instrumento melhor numa noite.</p>
 
@@ -148,10 +164,6 @@
     <figcaption>Fig 5 &mdash; o ciclo</figcaption>
     <div class="fig-body"><svg viewBox="0 0 640 190" role="img" aria-label="O ciclo: nós pedimos, a IA desenha e ajusta, a impressora imprime, o teste na rua gera o próximo pedido" ><rect x="10" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="76.0" y="68.5" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">eu + meu filho</text><text x="76.0" y="83.5" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">o que precisamos</text><rect x="172" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="238.0" y="61.0" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">IA (Claude)</text><text x="238.0" y="76.0" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">pesquisa, desenho,</text><text x="238.0" y="91.0" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">código, fatiador</text><rect x="334" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="400.0" y="68.5" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">impressora</text><text x="400.0" y="83.5" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">Bambu P2S</text><rect x="496" y="40" width="132" height="64" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="562.0" y="68.5" font-family="Roboto Mono, monospace" font-size="12" text-anchor="middle" fill="currentColor" font-weight="500">teste na rua</text><text x="562.0" y="83.5" font-family="Roboto Mono, monospace" font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.7">trena + árvore</text><line x1="146.0" y1="72.0" x2="166.0" y2="72.0" stroke="currentColor" stroke-width="1.2"/><polygon points="170.0,72.0 162.0,68.4 162.0,75.6" fill="currentColor"/><line x1="308.0" y1="72.0" x2="328.0" y2="72.0" stroke="currentColor" stroke-width="1.2"/><polygon points="332.0,72.0 324.0,68.4 324.0,75.6" fill="currentColor"/><line x1="470.0" y1="72.0" x2="490.0" y2="72.0" stroke="currentColor" stroke-width="1.2"/><polygon points="494.0,72.0 486.0,68.4 486.0,75.6" fill="currentColor"/><path d="M 562.0 106 L 562.0 144 L 76.0 144 L 76.0 112" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/><polygon points="76.0,108.0 72.4,116.0 79.6,116.0" fill="currentColor"/><text x="319.0" y="162.0" font-family="Roboto Mono, monospace" font-size="11.5" text-anchor="middle" fill="currentColor" opacity="0.85">"só lê 10, 20, 30" → próxima versão</text></svg></div>
   </figure>
-
-  <h2 id="measuring-everything"><span class="num">07</span>Agora ele mede tudo</h2>
-
-  <p>Agora ele quer a altura de tudo o que vê, até do Estádio Olímpico. Em seguida, o verso do instrumento ganha a tabela de tangentes, para o método inteiro caber na mão dele.</p>
 
 </div>
 </article>

@@ -547,6 +547,8 @@ body[data-register="family"] article h2{font-family:var(--hand);font-size:2.15re
   display:flex;align-items:center;gap:.65rem}
 body[data-register="family"] article h2 .num{display:inline-grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;
   border-radius:50%;background:var(--sun);color:var(--text);font-size:.8125rem;letter-spacing:0;margin:0}
+body[data-register="family"] article h2.part{margin-top:4.5rem;padding-top:1.8rem;border-top:2px dashed var(--rule);font-size:2.9rem}
+body[data-register="family"] article .part-note{color:var(--muted);font-size:1rem}
 body[data-register="family"] article :is(p,li) a{color:var(--pen)}
 body[data-register="family"] article strong{background:linear-gradient(transparent 58%,var(--sun) 58%,var(--sun) 94%,transparent 94%)}
 body[data-register="family"] figure,
