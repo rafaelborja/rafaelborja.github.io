@@ -172,6 +172,7 @@
     var body = $('.zoom-body', zoomDlg), cap = $('figcaption', f), txt = '';
     body.innerHTML = '';
     body.appendChild(media.cloneNode(true));
+    body.querySelectorAll('svg[data-tan]').forEach(tanSweep);
     // the caption also holds the icon and tag chips; take only its own text
     if (cap) for (var c = 0; c < cap.childNodes.length; c++){
       if (cap.childNodes[c].nodeType === 3) txt += cap.childNodes[c].textContent;
@@ -188,6 +189,58 @@
     }, { rootMargin: '-8% 0px' });
     figures.forEach(function(f){ io.observe(f); });
   } else figures.forEach(function(f){ f.classList.add('inview'); });
+
+  /* ---- tangent sweep:  <svg data-tan="vertexX,vertexY,adjacentLength">  ----
+     The markup is the 45-degree frame, so the figure is complete without script
+     or with reduced motion. Parts are found by data-t on every frame, which also
+     moves the pencil twins that INK adds later. */
+  function tanSweep(svg){
+    if (!window.requestAnimationFrame || !svg.closest) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var p = svg.getAttribute('data-tan').split(',').map(Number), vx = p[0], vy = p[1], A = p[2];
+    var comma = /^(pt|fr)/.test(document.documentElement.lang || '');
+    function num(v, d){
+      if (Math.abs(v - Math.round(v)) < 0.005) return String(Math.round(v));
+      var s = v.toFixed(d); return comma ? s.replace('.', ',') : s;
+    }
+    function all(k, fn){
+      var n = svg.querySelectorAll('[data-t="' + k + '"]');
+      for (var i = 0; i < n.length; i++) fn(n[i]);
+    }
+    // [milliseconds, from, to] in degrees; a segment that stays on 45 is the big stop
+    var seg = [[2800,15,45],[3000,45,45],[2200,45,65],[500,65,65],[2200,65,45],[3000,45,45],[2800,45,15],[500,15,15]];
+    var total = 0; seg.forEach(function(s){ total += s[0]; });
+    function ease(u){ return u < .5 ? 2*u*u : 1 - 2*(1-u)*(1-u); }
+    var clock = 0, last = null;
+    function frame(now){
+      if (!svg.isConnected) return;
+      requestAnimationFrame(frame);
+      var fig = svg.closest('figure');
+      if (fig && !fig.classList.contains('inview')){ last = null; return; }
+      if (last !== null) clock += Math.min(now - last, 100);
+      last = now;
+      var t = clock % total, i = 0;
+      while (t >= seg[i][0]){ t -= seg[i][0]; i++; }
+      var s = seg[i], u = t / s[0], stop = s[1] === 45 && s[2] === 45;
+      var deg = stop ? 45 : s[1] + (s[2] - s[1]) * ease(u);
+      var pop = stop ? ease(Math.min(1, t / 320, (s[0] - t) / 320)) : 0;
+      var rad = deg * Math.PI / 180, tan = Math.tan(rad), y = vy - A * tan;
+      all('hyp', function(e){ e.setAttribute('y2', y.toFixed(1)); });
+      all('opp', function(e){ e.setAttribute('y2', y.toFixed(1)); });
+      all('arc', function(e){
+        e.setAttribute('d', 'M ' + (vx + 34) + ' ' + vy + ' A 34 34 0 0 0 ' +
+          (vx + 34 * Math.cos(rad)).toFixed(1) + ' ' + (vy - 34 * Math.sin(rad)).toFixed(1));
+      });
+      all('opn', function(e){ e.setAttribute('y', ((vy + y) / 2 + 5).toFixed(1)); e.textContent = num(10 * tan, 1); });
+      all('ang', function(e){ e.textContent = Math.round(deg) + '°'; e.setAttribute('font-size', (44 + 20 * pop).toFixed(1)); });
+      all('div', function(e){ e.textContent = num(10 * tan, 1) + ' ÷ 10 ='; });
+      all('val', function(e){ e.textContent = num(tan, 2); e.setAttribute('font-size', (30 + 24 * pop).toFixed(1)); });
+      all('sun', function(e){ e.setAttribute('r', (38 * pop).toFixed(1)); });
+      all('eq',  function(e){ e.setAttribute('opacity', pop.toFixed(2)); });
+    }
+    requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('svg[data-tan]').forEach(tanSweep);
 
   /* ---- sketch mode (INK) ---- */
   var SKETCH_DEFS =
