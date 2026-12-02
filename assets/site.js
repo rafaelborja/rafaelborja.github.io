@@ -154,7 +154,7 @@
 
   var zoomDlg = null;
   function visibleMedia(f){
-    var all = $$('.fig-body svg, .fig-body img', f);
+    var all = $$('.fig-body svg, .fig-body img, .fig-body video', f);
     for (var i = 0; i < all.length; i++) if (all[i].getBoundingClientRect().width > 0) return all[i];
     return all[0];
   }
@@ -173,6 +173,7 @@
     body.innerHTML = '';
     body.appendChild(media.cloneNode(true));
     body.querySelectorAll('svg[data-tan]').forEach(tanSweep);
+    clipPlay(body, true);
     // the caption also holds the icon and tag chips; take only its own text
     if (cap) for (var c = 0; c < cap.childNodes.length; c++){
       if (cap.childNodes[c].nodeType === 3) txt += cap.childNodes[c].textContent;
@@ -185,10 +186,28 @@
   // figures animate only while they are actually on screen
   if ('IntersectionObserver' in window){
     var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){ en.target.classList.toggle('inview', en.isIntersecting); });
+      entries.forEach(function(en){
+        en.target.classList.toggle('inview', en.isIntersecting);
+        clipPlay(en.target, en.isIntersecting);
+      });
     }, { rootMargin: '-8% 0px' });
     figures.forEach(function(f){ io.observe(f); });
   } else figures.forEach(function(f){ f.classList.add('inview'); });
+
+  /* ---- looping clips:  <video controls muted loop playsinline preload="none">  in a figure ----
+     Plays like a GIF, only while on screen. The markup keeps the controls, so the clip
+     still works without script; under reduced motion it stays still until asked. */
+  function clipPlay(root, on){
+    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $$('video', root).forEach(function(v){
+      if (still){ v.setAttribute('controls', ''); return; }
+      v.removeAttribute('controls');
+      v.muted = true;
+      if (!on){ v.pause(); return; }
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){ v.setAttribute('controls', ''); });
+    });
+  }
 
   /* ---- tangent sweep:  <svg data-tan="vertexX,vertexY,adjacentLength">  ----
      The markup is the 45-degree frame, so the figure is complete without script
