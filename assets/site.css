@@ -289,6 +289,8 @@ pre code{border:0;padding:0;background:none;font-size:inherit}
   font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;
   text-transform:uppercase;color:var(--muted);font-weight:500}
 .gloss:hover .d,.gloss:focus .d,.gloss.open .d{display:inline-block}
+.gloss .d img{display:block;width:100%;height:auto;margin:0 0 .5rem}
+.gloss .d .l{display:block;margin-top:.35rem;font-family:var(--mono);font-size:.625rem;color:var(--muted)}
 
 body[data-tier="business"] .gloss,
 body.debug .gloss{border-bottom:0;cursor:inherit}
