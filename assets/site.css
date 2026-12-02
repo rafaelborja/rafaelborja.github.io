@@ -254,9 +254,7 @@ pre code{border:0;padding:0;background:none;font-size:inherit}
 .share{margin:3rem 0 0}
 .share .acts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.9rem}
 .share .bd > .acts:first-child{margin-top:0}
-.share blockquote{margin:0 0 1.1rem}
-.share blockquote p{margin:0 0 .5rem}
-.share blockquote .aside{color:var(--muted)}
+.share .li-post{display:block;width:100%;max-width:504px;border:0;margin:0 auto 1.1rem;background:#fff}
 .share .chipbtn,.consent .chipbtn{font-size:.8125rem;padding:.55rem .9rem;color:var(--text);border-color:var(--muted)}
 .share .chipbtn:hover,.consent .chipbtn:hover{background:var(--text);color:var(--surface);border-color:var(--text)}
 /* consent bar: shown only when analytics is configured and the reader has not chosen yet */
