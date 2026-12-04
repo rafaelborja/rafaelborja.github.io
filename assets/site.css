@@ -127,6 +127,22 @@ dialog .ft{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
 }
 
 .chooser{max-width:34rem;width:calc(100vw - 32px)}
+/* reading level: the switch above the first paragraph of a page with depth */
+.level{margin:2.2rem 0 0}
+.level .opts{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.level .opts button{font:inherit;text-align:left;padding:.6rem .75rem;background:transparent;color:var(--text);border:0;cursor:pointer}
+.level .opts button + button{border-left:1px solid var(--rule)}
+.level .opts .nm{display:block;font-family:var(--mono);font-size:.75rem;letter-spacing:.09em;text-transform:uppercase}
+.level .opts .mn{display:block;font-family:var(--mono);font-size:.6875rem;color:var(--muted);margin-top:.15rem}
+.level .opts button[aria-pressed="true"]{background:var(--text);color:var(--surface)}
+.level .opts button[aria-pressed="true"] .mn{color:inherit;opacity:.75}
+.level .opts button:not([aria-pressed="true"]):hover{background:var(--surface)}
+.level .ds{margin:.75rem 0 0;font-size:.9375rem}
+.level .hint{margin:.3rem 0 0;font-size:.875rem;color:var(--muted)}
+.dbg-btn{display:none}
+body.debug .dbg-btn{display:inline-block}
+@media (max-width:34rem){ .level .opts button{padding:.5rem .5rem} .level .opts .nm{font-size:.6875rem;letter-spacing:.05em} }
+@media print{.level{display:none}}
 .chooser .bd{padding:1.1rem 1rem}
 .chooser h2{font-size:1.25rem}
 .chooser .sub{margin:.6rem 0 0;font-size:.9375rem;color:var(--muted)}

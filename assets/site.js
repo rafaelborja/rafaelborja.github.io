@@ -31,6 +31,14 @@
   function backdropCloses(d, fn){ d.addEventListener('click', function(e){ if (e.target === d) fn(); }); }
 
   var TIERS = ['business','architect','engineer'];
+  // what the reader sees for each tier; 'business' stays the key in the markup and in analytics
+  var LABEL = { business: 'Executive', architect: 'Architect', engineer: 'Engineer' };
+  var LEVEL = {
+    business:  'The argument, the risk and who answers for it. Terms are explained where they appear.',
+    architect: 'Adds the standards by name, the design trade-offs and the full diagrams.',
+    engineer:  'Adds clause-level detail, verbatim quotes and the sourcing notes.'
+  };
+  function tierOf(word){ return word === 'executive' ? 'business' : (TIERS.indexOf(word) > -1 ? word : null); }
   var NOTES = {
     business:  'Plain language. Terms are explained where they appear.',
     architect: 'Standards named, trade-offs argued. Dotted terms have definitions.',
@@ -350,11 +358,16 @@
   /* ============================================================
      Depth: bar, chooser, debug — only on pages with data-depth
      ============================================================ */
-  var regNote = null, segBtns = {}, dbgPanel = null, dbgBtn = null, chooser = null;
+  var regNote = null, segBtns = {}, dbgPanel = null, dbgBtn = null, chooser = null, level = null;
 
   function applyTier(t, writeHash){
-    if (TIERS.indexOf(t) === -1) t = 'architect';
+    if (TIERS.indexOf(t) === -1) t = 'business';
     B.setAttribute('data-tier', t);
+    if (level){
+      $$('[data-level]', level).forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-level') === t)); });
+      $('.ds', level).textContent = LEVEL[t];
+      $('.hint', level).hidden = t !== 'business';
+    }
     TIERS.forEach(function(k){ if (segBtns[k]) segBtns[k].setAttribute('aria-pressed', String(k === t)); });
     if (regNote) regNote.textContent = NOTES[t];
     renderMeta();
@@ -364,7 +377,7 @@
     closeAllPops();
     refreshGlossFocus();
     if (writeHash){
-      try{ history.replaceState(null, '', '#' + t + (debugOn() ? '&debug' : '')); }catch(e){}
+      try{ history.replaceState(null, '', '#' + (t === 'business' ? 'executive' : t) + (debugOn() ? '&debug' : '')); }catch(e){}
     }
   }
   function renderMeta(){
@@ -430,9 +443,9 @@
   }
 
   if (hasDepth){
-    var reg = el('<div class="reg"><div class="wrap"><span class="reg-label">Depth</span>' +
-      '<span class="seg" role="group" aria-label="Reading depth">' +
-      TIERS.map(function(t){ return '<button type="button" data-tier-btn="' + t + '" aria-pressed="false">' + t.toUpperCase() + '</button>'; }).join('') +
+    var reg = el('<div class="reg"><div class="wrap"><span class="reg-label">Reading level</span>' +
+      '<span class="seg" role="group" aria-label="Reading level">' +
+      TIERS.map(function(t){ return '<button type="button" data-tier-btn="' + t + '" aria-pressed="false">' + LABEL[t].toUpperCase() + '</button>'; }).join('') +
       '</span><span class="reg-note"></span>' +
       '<button type="button" class="help" data-help aria-label="Explain these options">?</button>' +
       '<button type="button" class="help dbg-btn" aria-pressed="false">DEBUG</button></div></div>');
@@ -450,14 +463,34 @@
       });
     });
 
-    chooser = el('<dialog class="chooser" aria-labelledby="chooser-h"><div class="hd">Before you start</div>' +
+    function minutes(t){ return Math.max(1, Math.round(proseWords(t) / 230)); }
+    if (article){
+      level = el('<div class="wrap"><aside class="box level" aria-label="Reading level">' +
+        '<div class="hd"><span>Reading level</span><span class="for">change it any time</span></div>' +
+        '<div class="bd"><div class="opts" role="group" aria-label="Reading level">' +
+        TIERS.map(function(t){
+          return '<button type="button" data-level="' + t + '" aria-pressed="false"><span class="nm">' + LABEL[t] +
+                 '</span><span class="mn">' + minutes(t) + ' min</span></button>';
+        }).join('') + '</div><p class="ds"></p>' +
+        '<p class="hint">Technical reader? Architect and Engineer add the standards, the diagrams and the detail.</p>' +
+        '</div></aside></div>');
+      article.parentNode.insertBefore(level, article);
+      $$('[data-level]', level).forEach(function(b){
+        b.addEventListener('click', function(){
+          var t = b.getAttribute('data-level');
+          applyTier(t, true); store('tier', t);
+        });
+      });
+    }
+
+    chooser = el('<dialog class="chooser" aria-labelledby="chooser-h"><div class="hd">Reading levels</div>' +
       '<div class="bd"><h2 id="chooser-h">How do you want to read this?</h2>' +
-      '<p class="sub">One article, three resolutions. Each one <em>adds</em> to the last — nothing is rewritten and nothing contradicts. ' +
+      '<p class="sub">One article, three levels. Each one <em>adds</em> to the last; nothing is rewritten and nothing contradicts. ' +
       'You can change it at any point from the bar at the top.</p><div class="pick">' +
-      '<button type="button" data-pick="business"><span class="nm">BUSINESS</span>The argument and what it costs you. No standards numbers, no token formats. Terms are explained where they appear.</button>' +
+      '<button type="button" data-pick="business"><span class="nm">EXECUTIVE</span>The argument, the risk and who answers for it. No standards numbers, no token formats. Terms are explained where they appear.</button>' +
       '<button type="button" data-pick="architect"><span class="nm">ARCHITECT</span>Adds the standards by name, the design trade-offs and the full diagrams. Assumes you know the vocabulary.</button>' +
       '<button type="button" data-pick="engineer"><span class="nm">ENGINEER</span>Adds clause-level detail, verbatim quotes, and the places where vendor documentation contradicts vendor marketing.</button>' +
-      '</div></div><div class="ft"><span>Your choice goes in the URL</span><button type="button" data-skip>just start reading →</button></div></dialog>');
+      '</div></div><div class="ft"><span>Your choice goes in the URL</span><button type="button" data-skip>close</button></div></dialog>');
     B.appendChild(chooser);
     var closeChooser = function(){ store('seen-chooser', '1'); closeModal(chooser); };
     $$('[data-pick]', chooser).forEach(function(p){
@@ -485,20 +518,16 @@
     });
     window.addEventListener('resize', function(){ if (!dbgPanel.hidden) buildDebugPanel(); });
 
-    // initial state: URL hash, then remembered choice, then architect
+    // initial state: URL hash, then remembered choice, then the executive version
     var hash = (location.hash || '').replace('#', ''), hashTier = null;
-    hash.split('&').forEach(function(p){ if (TIERS.indexOf(p) > -1) hashTier = p; });
+    hash.split('&').forEach(function(p){ if (tierOf(p)) hashTier = tierOf(p); });
     var wantDebug = /(^|&)debug/.test(hash) || /[?&]debug/.test(location.search);
-    applyTier(hashTier || recall('tier') || 'architect', false);
+    applyTier(hashTier || recall('tier') || 'business', false);
     if (wantDebug) setDebug(true);
-    // no imposed default on a first visit: ask. Returning readers keep their choice.
-    if (!recall('seen-chooser') && !hashTier && !wantDebug){
-      var ask = function(){ showModal(chooser); };
-      if (D.fonts && D.fonts.ready) D.fonts.ready.then(ask); else window.addEventListener('load', ask);
-    }
+    // a first visit opens in the executive version; the switch above the text offers the other two
     window.addEventListener('hashchange', function(){
       var t = null;
-      (location.hash || '').replace('#', '').split('&').forEach(function(p){ if (TIERS.indexOf(p) > -1) t = p; });
+      (location.hash || '').replace('#', '').split('&').forEach(function(p){ if (tierOf(p)) t = tierOf(p); });
       if (t) applyTier(t, false);
     });
   } else {
