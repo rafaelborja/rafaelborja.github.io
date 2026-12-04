@@ -189,7 +189,7 @@
       LLMs make no architectural distinction between "instructions" and "data" &hellip; there is no clean equivalent to parameterized queries &hellip; Defense is therefore architectural rather than interceptive.
       <cite>OWASP LLM01:2026, Prompt Injection</cite>
     </blockquote>
-    <p>Parameterized queries are the right comparison. SQL injection was structurally solved, because someone invented a way to send the query and the data down separate channels. No such separation exists for a transformer: instructions and data are the same tokens in the same sequence, and the boundary between them is a behaviour the model learned rather than a property the system enforces.</p>
+    <p><span class="gloss"><span class="w">Parameterized queries</span><span class="d" data-term="parameterized query">a way of talking to a database in which the command is fixed in advance and whatever a user typed is handed over separately, so it can only ever be treated as data</span></span> are the right comparison. <span class="gloss"><span class="w">SQL injection</span><span class="d" data-term="SQL injection">an attack on a database: someone types text into a form that the program pastes into its own command, and the database runs it as if the program had written it</span></span> was structurally solved, because someone invented a way to send the query and the data down separate channels. No such separation exists for a transformer: instructions and data are the same tokens in the same sequence, and the boundary between them is a behaviour the model learned rather than a property the system enforces.</p>
   </div>
 
   <div data-for="engineer">
