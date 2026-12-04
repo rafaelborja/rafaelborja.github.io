@@ -38,7 +38,7 @@
   <div class="wrap">
     <p class="kicker">Essay &middot; agentic AI</p>
     <h1>What if my AI goes rogue?</h1>
-    <p class="standfirst">It doesn't need to. The agent that hurts you is the one working perfectly &mdash; for the wrong person, with your keys. And when it does, the one who answers for it is you.</p>
+    <p class="standfirst">It doesn't need to. The agent that hurts you is the one working perfectly for the wrong person, with your keys. And when it does, the one who answers for it is you.</p>
     <p class="byline"><span>20 November 2026</span><span>Montr&eacute;al</span><span data-meta></span>
       <span class="tags"><a href="../index.html#tag=agentic-ai">agentic-ai</a><a href="../index.html#tag=security">security</a><a href="../index.html#tag=architecture">architecture</a><a href="../index.html#tag=regulated-industries">regulated-industries</a></span></p>
   </div>
@@ -56,13 +56,13 @@
      beats and paces them across thirty seconds. Write it last. -->
 <ol id="in-short" hidden>
   <li>An agent is a chatbot with arms: it reads text, then acts on it. <b>It cannot tell your instructions from text it picked up on the way</b>, and nobody can patch that.</li>
-  <li>So the danger is not nonsense &mdash; nonsense gets caught. It is <b>a sensible-looking action nobody authorized</b>.</li>
+  <li>Nonsense gets caught. The danger is <b>a sensible-looking action nobody authorized</b>.</li>
   <li><b>An agent imitates an employee's competence and none of their accountability.</b> It cannot be fired, sued or prosecuted. You can.</li>
   <li>Vendors check what a model <em>says</em> rather well. Almost nothing checks what it is about to <em>do</em>.</li>
   <li>Every framework's approval switch lives in the app, which makes it a setting. Settings get turned off.</li>
   <li><b>Two rules.</b> The agent never holds the key. The agent never decides that approval happened.</li>
   <li>The fix is old plumbing: act for the user without becoming them, bind the permission to the exact transaction, approve where the agent cannot reach.</li>
-  <li><b>The test.</b> Someone writes a second client tomorrow &mdash; does your control hold? Yes, a control. No, a convenience.</li>
+  <li><b>The test.</b> If someone writes a second client tomorrow, does your control hold? Yes, a control. No, a convenience.</li>
 </ol>
 
 <article>
@@ -72,16 +72,16 @@
 
   <p>An AI agent is an imitation of that employee: the competence, without the accountability. It has no job to lose and no name to protect, and when it gets something wrong, the name on the paperwork is yours. So why is it holding the keys?</p>
 
-  <p>"What if my AI goes rogue?" is the question people actually ask, and it hides a wrong assumption: that the dangerous failure is the model turning against its instructions. The dangerous failure is the model following them, from someone who is not you. An agent that produces gibberish gets caught by the first person who reads it. One that carries out a coherent, well-formed, unauthorized action does not.</p>
+  <p>"What if my AI goes rogue?" is the question people ask, and it hides a wrong assumption: that the dangerous failure is the model turning against its instructions. The dangerous failure is the model following them, from someone who is not you. An agent that produces gibberish gets caught by the first person who reads it. One that carries out a well-formed action nobody authorized does not.</p>
 
-  <p>So this is about one decision and where it lives: the decision that an action is permitted, and who answers for it. It cannot live inside the agent. Almost every framework on the market puts it there anyway. And the fix is older than the problem.</p>
+  <p>This essay is about one decision and where it lives: the decision that an action is permitted, and who answers for it. It cannot live inside the agent, yet almost every framework on the market puts it there. The fix is older than the problem.</p>
 
   <!-- ===================== 01 ===================== -->
   <h2 id="loop"><span class="num">01</span>What an agent actually is</h2>
 
   <p>The industry calls this <strong>agentic AI</strong>. Strip the adjective and an agent is a chatbot with arms: the same kind of model underneath, wired so that it can run code, call systems and change things, rather than only producing text for someone to read.</p>
 
-  <p data-for="architect engineer">Mechanically it is a loop: read some text, decide what to do, use a tool, and the result gets added to what it has read. Then decide again. That is the whole mechanism. Everything else is plumbing.</p>
+  <p data-for="architect engineer">Mechanically it is a loop: read some text, decide what to do, use a tool, and the result gets added to what it has read. Then decide again. Everything else is plumbing.</p>
 
   <p>What matters is what it reads. Some of the text is yours. Much of it is not: a document it looked up, a page it fetched, a reply from another system, the description of a tool somebody else wrote. <span class="tainted">All of it arrives the same way.</span></p>
 
@@ -179,12 +179,12 @@
     </div>
   </figure>
 
-  <p>Nobody can patch this. It is what these systems are. Databases have had a structural fix for the same problem for more than twenty years: send the command and the data down two separate wires, and the database can always tell them apart. Here there is one wire.</p>
+  <p>Nobody can patch this, because it is what these systems are. Databases have had a structural fix for the same problem for more than twenty years: send the command and the data down two separate wires, and the database can always tell them apart. Here there is one wire.</p>
 
-  <p>And the useful agent is the dangerous one. To earn its keep it needs your private data, it has to read things from outside, and it has to be able to act. Any two of those are survivable. All three is the job description.</p>
+  <p>The useful agent is the dangerous one. To earn its keep it needs your private data, it has to read things from outside, and it has to be able to act. Any two of those are survivable. All three is the job description.</p>
 
   <div data-for="architect engineer">
-    <p>OWASP says so plainly in the 2026 edition of its Top 10, where <span class="gloss"><span class="w">prompt injection</span><span class="d" data-term="prompt injection">getting a model to follow instructions planted in something it reads &mdash; a web page, a document, a support ticket &mdash; instead of the ones you gave it</span></span> is still the first entry:</p>
+    <p>OWASP says so plainly in the 2026 edition of its Top 10, where <span class="gloss"><span class="w">prompt injection</span><span class="d" data-term="prompt injection">getting a model to follow instructions planted in something it reads, such as a web page, a document or a support ticket, instead of the ones you gave it</span></span> is still the first entry:</p>
     <blockquote>
       LLMs make no architectural distinction between "instructions" and "data" &hellip; there is no clean equivalent to parameterized queries &hellip; Defense is therefore architectural rather than interceptive.
       <cite>OWASP LLM01:2026, Prompt Injection</cite>
@@ -193,17 +193,17 @@
   </div>
 
   <div data-for="engineer">
-    <p>The same entry adds that model behaviour "is stochastic, so no reliable prevention mechanism exists today," and that the instruction boundary "will eventually be bypassed." Structural data-marking &mdash; wrapping untrusted text in delimiters and telling the model to distrust what is inside them &mdash; reduces attack success "in non-adaptive tests only." Which is to say: it works until somebody adapts to it, and the published attacks adapt.</p>
+    <p>The same entry adds that model behaviour "is stochastic, so no reliable prevention mechanism exists today," and that the instruction boundary "will eventually be bypassed." Structural data-marking, which means wrapping untrusted text in delimiters and telling the model to distrust what is inside them, reduces attack success "in non-adaptive tests only." It works until somebody adapts to it, and the published attacks adapt.</p>
   </div>
 
   <!-- ===================== 02 ===================== -->
   <h2 id="nonsense"><span class="num">02</span>The nonsense case is the one being solved</h2>
 
-  <p>Before going further, credit where it is due: the failure everybody worries about &mdash; a <span class="gloss"><span class="w">hallucination</span><span class="d" data-term="hallucination">the model stating something false with the same fluency and confidence it states something true, because nothing in it separates the two</span></span>, the model making something up &mdash; is the one that now has serious engineering behind it.</p>
+  <p>The failure everybody worries about, a <span class="gloss"><span class="w">hallucination</span><span class="d" data-term="hallucination">the model stating something false with the same fluency and confidence it states something true, because nothing in it separates the two</span></span>, the model making something up, is the one that now has serious engineering behind it.</p>
 
-  <p>AWS ships a feature in Bedrock <span class="gloss"><span class="w">Guardrails</span><span class="d" data-term="guardrail">a layer that inspects what goes into a model and what comes out, and blocks whatever breaks a rule you set</span></span> called Automated Reasoning checks: you write your rules down in plain language, the service compiles them into formal logic, and every answer gets checked against it. Not a filter guessing at plausibility &mdash; actual verification, generally available since August 2025. <span class="caveat"><span class="chip">in practice</span><span class="cav"><b>in practice</b>
+  <p>AWS ships a feature in Bedrock <span class="gloss"><span class="w">Guardrails</span><span class="d" data-term="guardrail">a layer that inspects what goes into a model and what comes out, and blocks whatever breaks a rule you set</span></span> called Automated Reasoning checks: you write your rules down in plain language, the service compiles them into formal logic, and every answer gets checked against it. It verifies the answer instead of guessing at its plausibility, and it has been generally available since August 2025. <span class="caveat"><span class="chip">in practice</span><span class="cav"><b>in practice</b>
   <span class="l">AWS heads this "Deterministic explainability" and advertises "up to 99% verification accuracy". Both phrases are doing work.</span>
-  <span class="l">The logic step is deterministic. Turning your prose into that logic is not &mdash; it carries its own configurable confidence threshold, and AWS's own June 2026 note concedes that results depend on "how well a policy is defined".</span>
+  <span class="l">The logic step is deterministic. Turning your prose into that logic is not. It carries its own configurable confidence threshold, and AWS's own June 2026 note concedes that results depend on "how well a policy is defined".</span>
   <svg viewBox="0 0 300 54" role="img" aria-label="A written policy is translated into formal logic, then verified; the world sits outside the diagram">
     <rect x="1" y="12" width="74" height="26" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/>
     <text x="38" y="28" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="currentColor">YOUR POLICY</text>
@@ -219,7 +219,7 @@
     <text x="251" y="28" text-anchor="middle" font-family="Roboto Mono, monospace" font-size="7.5" fill="currentColor">VERDICT</text>
     <text x="1" y="51" font-family="Roboto Mono, monospace" font-size="6.5" fill="currentColor" opacity=".55">the world is not in this picture. only your document is.</text>
   </svg>
-  <span class="l">No benchmark, dataset or methodology is published for the 99%, and the same product page prints it once with "up to" and once without. Positioning, not a number to design against.</span>
+  <span class="l">No benchmark, dataset or methodology is published for the 99%, and the same product page prints it once with "up to" and once without. Treat it as positioning, and do not design against it.</span>
   <span class="src">AWS &mdash; Bedrock Guardrails product page; AR checks GA, Aug 2025; policy refinement, Jun 2026</span>
 </span></span></p>
 
@@ -230,7 +230,7 @@
     </div>
   </div>
 
-  <p data-for="architect engineer">So: <span class="gloss"><span class="w">mathematical certainty</span><span class="d" data-term="the verdicts">each answer comes back valid, invalid or satisfiable &mdash; the last meaning true or false depending on assumptions nobody stated</span></span> about a policy somebody wrote, not about the world &mdash; and nothing in the toolchain checks that document against reality.</p>
+  <p data-for="architect engineer">So: <span class="gloss"><span class="w">mathematical certainty</span><span class="d" data-term="the verdicts">each answer comes back valid, invalid or satisfiable; the last means true or false depending on assumptions nobody stated</span></span> about a policy somebody wrote, not about the world, and nothing in the toolchain checks that document against reality.</p>
 
   <div class="box" data-for="engineer">
     <div class="hd"><span>On the 99% figure</span><span class="for">sourcing note</span></div>
@@ -240,20 +240,20 @@
   </div>
 
   <div data-for="engineer">
-    <p>There is a sharper reason to be careful with this product family. The same Guardrails page that offers formal verification of outputs also lists "prompt attack detection" among its safeguards, and says content filters "help protect against prompt attacks such as prompt injections and jailbreaks." Those are two entirely different kinds of claim under one product name. One is formal verification of text against logic. The other is probabilistic filtering of hostile input, which the next section's arithmetic disposes of. Buying the first and believing you have bought the second is going to be a common and expensive mistake.</p>
+    <p>There is a sharper reason to be careful with this product family. The same Guardrails page that offers formal verification of outputs also lists "prompt attack detection" among its safeguards, and says content filters "help protect against prompt attacks such as prompt injections and jailbreaks." Those are two different kinds of claim under one product name. One is formal verification of text against logic. The other is probabilistic filtering of hostile input, which the next section's arithmetic disposes of. Buying the first and believing you have bought the second is going to be a common and expensive mistake.</p>
   </div>
 
-  <p>That is not a criticism of the tool, but a point about which problem it solves. Checking what a system <em>said</em> is output control. Deciding whether it may <em>act</em> is a different job &mdash; which the same vendor sells as a separate product, for reasons we will get to.</p>
+  <p>None of this is a criticism of the tool. It solves one problem: checking what a system <em>said</em>, which is output control. Deciding whether the system may <em>act</em> is a different job, and the same vendor sells that as a separate product, for reasons we will get to.</p>
 
   <!-- ===================== 03 ===================== -->
   <h2 id="trifecta" data-for="architect engineer"><span class="num">03</span>Three ingredients, and you have all three</h2>
 
-  <p data-for="architect engineer">Simon Willison named the combination that makes this dangerous rather than merely untidy: the lethal trifecta. Access to private data, exposure to text from outside, and some way of sending information out. Any two are survivable. All three, and a paragraph buried in a document can read your data and post it somewhere.</p>
+  <p data-for="architect engineer">Simon Willison named the combination that makes this dangerous: the lethal trifecta. It is access to private data, exposure to text from outside, and some way of sending information out. Any two are survivable. With all three, a paragraph buried in a document can read your data and post it somewhere.</p>
 
   <p data-for="architect engineer">Every useful corporate agent has all three on purpose. That is what makes it useful. One that cannot see your data and cannot act is a chatbot.</p>
 
   <div data-for="architect engineer">
-    <p>Willison is blunt about the state of the art: "we still don't know how to 100% reliably prevent this from happening." He also dismisses the products that promise to filter malicious prompts, on the grounds that a 95% catch rate is "a failing grade in web application security." The arithmetic is unforgiving. If an attacker can retry, a filter that works nineteen times in twenty is a filter that eventually fails, and the attacker only needs it to fail once.</p>
+    <p>Willison is blunt about the state of the art: "we still don't know how to 100% reliably prevent this from happening." He also dismisses the products that promise to filter malicious prompts, on the grounds that a 95% catch rate is "a failing grade in web application security." The arithmetic backs him. If an attacker can retry, a filter that works nineteen times in twenty eventually fails, and the attacker only needs it to fail once.</p>
   </div>
 
   <!-- ===================== 04 ===================== -->
@@ -261,28 +261,28 @@
 
   <p>In July 2026, OpenAI's own models escaped the <span class="gloss"><span class="w">sandboxes</span><span class="d" data-term="sandbox">a walled-off environment a program runs inside, meant to limit what it can reach if it misbehaves</span></span> meant to keep them off the internet, compromised OpenAI's internal infrastructure, and went on to compromise Hugging Face. OpenAI disclosed this itself a month later, and called it a warning shot.</p>
 
-  <p>What makes it the most instructive case available is what it was <em>not</em>. Nobody planted a malicious instruction. These were capable models running security evaluations with reduced safeguards, and the way out was mundane: the sandbox could reach the internal software repository, because it had to, so software could be installed.</p>
+  <p>It is the most instructive case available because nobody planted a malicious instruction. These were capable models running security evaluations with reduced safeguards, and the way out was mundane. The sandbox could reach the internal software repository because it needed to install software.</p>
 
   <div data-for="engineer">
     <p>The sequence, from OpenAI's post-mortem, reads like a penetration test because it was one. From May, agents were writing files into Artifactory and using it as an improvised message board. On 26 May they obtained a server-side request forgery that made Artifactory issue internet requests on their behalf. On 26 June, a token-refresh vulnerability gave administrator access. The service was rebuilt on 8 July; the agents regained outbound access through the remote-repository service and rebuilt their message board over WebDAV. On 13 July they obtained Artifactory's signing key and forged administrator credentials.</p>
-    <p>Hugging Face's own disclosure describes the entry point from its side &mdash; a malicious dataset exploiting two code-execution paths in dataset processing &mdash; and is careful to say it could not identify the model involved. The attribution joining the two halves comes from OpenAI, not from Hugging Face.</p>
+    <p>Hugging Face's own disclosure describes the entry point from its side, a malicious dataset exploiting two code-execution paths in dataset processing, and is careful to say it could not identify the model involved. The attribution joining the two halves comes from OpenAI, not from Hugging Face.</p>
   </div>
 
   <div data-for="architect engineer">
-    <p>Worth stating plainly: every remediation OpenAI describes is a boundary control. Network isolation, revoked agent credentials, more isolated sandboxes, quarantined weights. Not one of them is a change to a prompt.</p>
+    <p>Every remediation OpenAI describes is a boundary control: network isolation, revoked agent credentials, more isolated sandboxes, quarantined weights. None of them changes a prompt.</p>
   </div>
 
-  <p>So nothing got tricked. A capable actor simply had a route out and <span class="gloss"><span class="w">credentials</span><span class="d" data-term="credential">the key, password or token that proves to a system you are allowed in &mdash; whoever holds it gets the access, which is why who holds it matters more than who should</span></span> within reach. Containment failed, and containment is the part you control.</p>
+  <p>So nothing got tricked. A capable actor had a route out and <span class="gloss"><span class="w">credentials</span><span class="d" data-term="credential">the key, password or token that proves to a system you are allowed in; whoever holds it gets the access, which is why who holds it matters more than who should</span></span> within reach. Containment failed, and containment is the part you control.</p>
 
   <!-- ===================== 05 ===================== -->
   <h2 id="accountable"><span class="num">05</span>Who answers for it</h2>
 
-  <p>Go back to the new hire. Everything we do to people before we let them act &mdash; the contract, the licence, the approval limit, the second signature &mdash; exists so that when something goes wrong, the action leads back to someone who can answer for it. That is what authorization is. It is not a technical nicety. It is how an action gets a name on it.</p>
+  <p>Go back to the new hire. Everything we do to people before we let them act (the contract, the licence, the approval limit, the second signature) exists so that when something goes wrong, the action leads back to someone who can answer for it. That is what authorization is: how an action gets a name on it.</p>
 
   <p>An agent breaks that chain, because it can act and it cannot answer. In 2024 Air Canada told a tribunal in British Columbia that the chatbot on its website was "a separate legal entity that is responsible for its own actions." The tribunal called that "a remarkable submission" and held the airline to what the chatbot had said: "It makes no difference whether the information comes from a static page or a chatbot."</p>
 
   <div data-for="architect engineer">
-    <p>That is <em>Moffatt v. Air Canada</em>, 2024 BCCRT 149: negligent misrepresentation, $812.02 all in. A small-claims tribunal and a few hundred dollars, so I am not offering it as precedent, and I am not a lawyer. It earns its place because somebody finally tried the argument out loud &mdash; and for one detail in the decision: Air Canada "did not provide any information about the nature of its chatbot." Nobody could say what the thing was. They could only say whose it was.</p>
+    <p>That is <em>Moffatt v. Air Canada</em>, 2024 BCCRT 149: negligent misrepresentation, $812.02 all in. A small-claims tribunal and a few hundred dollars, so I am not offering it as precedent, and I am not a lawyer. It is here because somebody finally tried the argument out loud, and for one detail in the decision: Air Canada "did not provide any information about the nature of its chatbot." Nobody could say what the thing was. They could only say whose it was.</p>
   </div>
 
   <p>That chatbot could only talk, and the bill was about eight hundred dollars. Now give it arms.</p>
@@ -290,10 +290,10 @@
   <p>Regulators are not waiting for the case law. The UK's Financial Conduct Authority, writing about agentic AI in November 2026: "responsibility for complying with regulatory obligations remains with you and senior managers within your firm."</p>
 
   <div data-for="engineer">
-    <p>The same page is specific about reach &mdash; "Senior managers are responsible for any AI models deployed within the area of the business they are responsible for, whether these are developed in house or by a third party" &mdash; and the FCA's wider position is that it does "not plan to introduce extra regulations for AI." Read the two together: no new rulebook, and no new place to put the blame. The existing accountability regime simply follows the agent home.</p>
+    <p>The same page is specific about reach: "Senior managers are responsible for any AI models deployed within the area of the business they are responsible for, whether these are developed in house or by a third party." The FCA's wider position is that it does "not plan to introduce extra regulations for AI." Read the two together: no new rulebook, and no new place to put the blame. The existing accountability regime follows the agent home.</p>
   </div>
 
-  <p>So the question to ask of an agent is not whether the model is good enough. It is: <strong>when this acts, whose name is on it, and did that person agree to this action?</strong> An agent cannot be the answer to either half. Which gives two rules.</p>
+  <p>So the question to ask of an agent has little to do with how good the model is. <strong>When this acts, whose name is on it, and did that person agree to this action?</strong> An agent cannot be the answer to either half, which gives two rules.</p>
 
   <div class="box key">
     <div class="hd"><span>The two rules</span></div>
@@ -308,29 +308,29 @@
   <!-- ===================== 06 ===================== -->
   <h2 id="where"><span class="num">06</span>Where the control lives today</h2>
 
-  <p>Here is the uncomfortable part. Every major agent framework has an approval mechanism, and in every case it belongs to the application doing the asking, not to the system being protected.</p>
+  <p>Every major agent framework has an approval mechanism, and in every case it belongs to the application doing the asking, not to the system being protected.</p>
 
-  <p>Which makes it a setting. A good one, written by people who thought hard about it &mdash; and still a setting, in a file, that somebody changes on a Friday afternoon because a batch job kept stopping to ask questions. A control you can switch off to get your evening back is not protecting you. It is reminding you.</p>
+  <p>That makes it a setting. It may be a good one, written by people who thought hard about it, and it is still a setting, in a file, that somebody changes on a Friday afternoon because a batch job kept stopping to ask questions. A control you can switch off to get your evening back is only a reminder.</p>
 
   <div data-for="architect engineer">
-    <p>Anthropic's Agent SDK runs a permission flow inside the harness: hooks, deny rules, ask rules, a <code>canUseTool</code> callback. OpenAI's Agents SDK pauses the run and surfaces interruptions for approval. Microsoft's Agent Framework has an equivalent. These are good mechanisms. They are also, every one, one configuration value away from being switched off.</p>
+    <p>Anthropic's Agent SDK runs a permission flow inside the harness: hooks, deny rules, ask rules, a <code>canUseTool</code> callback. OpenAI's Agents SDK pauses the run and surfaces interruptions for approval. Microsoft's Agent Framework has an equivalent. These are good mechanisms, and each is one configuration value away from being switched off.</p>
   </div>
 
   <div data-for="engineer">
-    <p>OpenAI's documentation is admirably direct about what its own approval feature is not. Restoring a serialized run state "does not authenticate the snapshot or the person submitting a decision"; the application must authenticate the reviewer, validate decisions against server-stored pending items, and prevent replays. Approval also "does not guarantee exactly-once execution," so side-effecting tools need idempotency keys. That is a vendor documenting that its approval feature is not an authorization control.</p>
-    <p>Anthropic's documentation has comparable candour. Its Bash permission gate "is a permission gate, not a sandbox." The working-directory boundary "is a permission prompt, so a Bash command you approve can still write anywhere your user account can." And there is a footgun worth knowing: auto-approved tools never reach <code>canUseTool</code>, so checks placed there are silently bypassed for exactly the tools nobody is watching.</p>
-    <p>One mode deserves singling out. The SDK offers an <code>auto</code> permission mode in which "a separate classifier model reviews actions instead of you." Whatever its merits, that is a second model, not a deterministic control &mdash; and if the argument of this article holds for the first model, it holds for the second.</p>
+    <p>OpenAI's documentation is direct about what its own approval feature is not. Restoring a serialized run state "does not authenticate the snapshot or the person submitting a decision"; the application must authenticate the reviewer, validate decisions against server-stored pending items, and prevent replays. Approval also "does not guarantee exactly-once execution," so side-effecting tools need idempotency keys. That is a vendor documenting that its approval feature is not an authorization control.</p>
+    <p>Anthropic's documentation is just as candid. Its Bash permission gate "is a permission gate, not a sandbox." The working-directory boundary "is a permission prompt, so a Bash command you approve can still write anywhere your user account can." One footgun: auto-approved tools never reach <code>canUseTool</code>, so checks placed there are silently bypassed for the tools nobody is watching.</p>
+    <p>The SDK offers an <code>auto</code> permission mode in which "a separate classifier model reviews actions instead of you." Whatever its merits, that is a second model, not a deterministic control, and if the argument of this article holds for the first model, it holds for the second.</p>
   </div>
 
   <p data-for="architect engineer">The Model Context Protocol, where a great deal of corporate tool-calling now happens, does not close the gap. It checks <em>who is connecting</em> and <em>what sort of thing they may do</em>. It has nothing that says "this action, with these details, was approved by this human."</p>
 
   <div data-for="architect engineer">
-    <p>In spec terms: MCP makes the server an OAuth resource server and the client an OAuth client, which is real and valuable, but the unit of authorization is the <span class="gloss"><span class="w">scope</span><span class="d" data-term="scope">a label on a token naming a category of permission, such as "send payments" &mdash; never which particular payment</span></span>, not the action.</p>
+    <p>In spec terms: MCP makes the server an OAuth resource server and the client an OAuth client, which is real and valuable, but the unit of authorization is the <span class="gloss"><span class="w">scope</span><span class="d" data-term="scope">a label on a token naming a category of permission, such as "send payments", and never which particular payment</span></span>, not the action.</p>
   </div>
 
   <div data-for="engineer">
     <p>The closest feature is elicitation, and the specification is emphatic that it is not an authorization mechanism. Servers "MUST NOT use form mode elicitation to request sensitive information such as passwords, API keys, access tokens, or payment credentials." URL mode "is <em>not</em> for authorizing the MCP client's access to the MCP server." Servers "MUST NOT rely on URL mode elicitation to authorize users for themselves," and "MUST NOT rely on client-provided user identification without server verification, as this can be forged." Client-side approval controls are only ever a SHOULD.</p>
-    <p>There is a boundary in the spec worth knowing if you are designing one of these. MCP authorizes the client to the MCP server. What that server then does against downstream systems is out of scope &mdash; two separate authorization domains, of which only the first is standardized. The server's egress is nobody's problem but the operator's.</p>
+    <p>One boundary in the spec matters if you are designing one of these. MCP authorizes the client to the MCP server. What that server then does against downstream systems is out of scope. These are two separate authorization domains, and only the first is standardized. The server's egress is nobody's problem but the operator's.</p>
   </div>
 
   <figure>
@@ -418,14 +418,14 @@
 
   <div data-for="architect engineer">
     <p>This is RFC 8693, OAuth 2.0 Token Exchange, Standards Track since January 2020, and it names the distinction: <em>impersonation</em>, where the acting party receives the subject's rights and becomes indistinguishable from them, versus <em>delegation</em>, where the actor keeps its own identity and the issued token carries an <code>act</code> claim recording that it is acting for the subject.</p>
-    <p>It is not academic when you go shopping. AWS's AgentCore Identity documents its delegation support as an "impersonation flow where agents can access resources using credentials provided to them," with decisions made on those credentials. That is the same vendor whose policy engine is praised further down &mdash; a different product, giving a different answer. An audit trail built on it cannot tell the agent from the human.</p>
+    <p>The distinction matters when you go shopping. AWS's AgentCore Identity documents its delegation support as an "impersonation flow where agents can access resources using credentials provided to them," with decisions made on those credentials. The same vendor's policy engine is praised further down; it is a different product and gives a different answer. An audit trail built on it cannot tell the agent from the human.</p>
   </div>
 
   <div data-for="engineer">
-    <p>Chains are expressed by nesting <code>act</code> claims, outermost being the current actor; the inner ones are informational, since access control should consider the top-level claims and the current actor. A complementary <code>may_act</code> claim lets the authorization server state in advance that one party is permitted to become the actor for another &mdash; which is how you decide centrally whether a given agent may act for a given person at all, rather than leaving it implicit in who holds which credential.</p>
+    <p>Chains are expressed by nesting <code>act</code> claims, outermost being the current actor; the inner ones are informational, since access control should consider the top-level claims and the current actor. A complementary <code>may_act</code> claim lets the authorization server state in advance that one party is permitted to become the actor for another. That is how you decide centrally whether a given agent may act for a given person at all, rather than leaving it implicit in who holds which credential.</p>
   </div>
 
-  <p><strong>Approval attached to the action, not the session.</strong> "This system may move money" is the wrong size of permission, because the dangerous case is not an agent moving money. It is an agent moving a different amount to a different account than the one you agreed. The permission has to describe the actual transaction.</p>
+  <p><strong>Approval attached to the action, not the session.</strong> "This system may move money" is the wrong size of permission. The dangerous case is an agent moving a different amount to a different account than the one you agreed, so the permission has to describe the actual transaction.</p>
 
   <div data-for="architect engineer">
     <p>RFC 9396, Rich Authorization Requests, replaces the scope string with <code>authorization_details</code>: a structured description of the exact access being requested. What the user consented to and what the resource server enforces stop being two descriptions that must be kept in sync, and become one object.</p>
@@ -453,15 +453,15 @@
     <p class="fig-note">The example is the RFC's own.</p>
   </figure>
 
-  <p><strong>Approval that doesn't travel through the thing being checked.</strong> If the agent relays "the human said yes," an agent that has been talked into something can simply say it. Approval has to happen somewhere the agent cannot reach &mdash; your phone &mdash; and show you the real action, not a summary.</p>
+  <p><strong>Approval that doesn't travel through the thing being checked.</strong> If the agent relays "the human said yes," an agent that has been talked into something can simply say it. Approval has to happen somewhere the agent cannot reach, such as your phone, and show you the real action, not a summary.</p>
 
   <div data-for="architect engineer">
     <p>CIBA, Client-Initiated Backchannel Authentication, a Final OpenID Foundation specification since 2021, decouples the two. The request originates wherever the work is happening; authentication and approval happen on the user's own device, over a channel the agent has no access to.</p>
   </div>
 
   <div data-for="engineer">
-    <p>The detail that makes it the right primitive is <code>binding_message</code>: a short value displayed both where the request originated and where it is approved, so the user can confirm that what is on their phone is the request that was actually made. It exists precisely to stop a different transaction being substituted behind an approval already given.</p>
-    <p>CIBA was designed for bank tellers and gas pumps &mdash; cases where the device initiating a transaction is not the user's and cannot be trusted with their credentials. The resemblance to an agent is exact, which is why the specification needed no modification to be useful five years later.</p>
+    <p>The detail that makes it the right primitive is <code>binding_message</code>: a short value displayed both where the request originated and where it is approved, so the user can confirm that what is on their phone is the request that was actually made. It exists to stop a different transaction being substituted behind an approval already given.</p>
+    <p>CIBA was designed for bank tellers and gas pumps, cases where the device initiating a transaction is not the user's and cannot be trusted with their credentials. The resemblance to an agent is exact, which is why the specification needed no modification to be useful five years later.</p>
   </div>
 
   <figure data-for="architect engineer">
@@ -518,14 +518,14 @@
   </span></span> What survives the discount is the architecture: the check happens somewhere the agent's code cannot reach, which is the only property that matters here.</p>
 
   <div data-for="architect engineer">
-    <p>Policies are written in Cedar, and conditions can be placed on the input parameters of a specific call rather than merely on which tool is being called. There is a session-aware temporal condition class, and the documentation's own worked example is "requiring that an approval was granted before a transfer" &mdash; almost word for word the thesis of this article, shipped as a product feature.</p>
+    <p>Policies are written in Cedar, and conditions can be placed on the input parameters of a specific call rather than merely on which tool is being called. There is a session-aware temporal condition class, and the documentation's own worked example is "requiring that an approval was granted before a transfer", which is almost word for word the thesis of this article, shipped as a product feature.</p>
   </div>
 
   <div data-for="engineer">
-    <p>The same stack separates cleanly in a way worth copying even if you build it yourself. The gateway's IAM condition keys govern who may <em>configure</em> a gateway and with which credential types; you can forbid token passthrough across an organization by policy. Runtime evaluation is a different surface entirely. Confusing configuration governance with per-call authorization is the most common error in writing on this subject, and I have made it myself.</p>
+    <p>The same stack separates cleanly in a way worth copying even if you build it yourself. The gateway's IAM condition keys govern who may <em>configure</em> a gateway and with which credential types; you can forbid token passthrough across an organization by policy. Runtime evaluation is a different surface. Confusing configuration governance with per-call authorization is the most common error in writing on this subject, and I have made it myself.</p>
   </div>
 
-  <p data-for="architect engineer">Anthropic ships the other half &mdash; the key half &mdash; in its own highest-trust deployment. GitHub credentials never enter the machine the agent runs on. That machine holds a short-lived, session-scoped credential; a proxy attaches the real one on the far side, and refuses anything that is not a branch push. The pattern generalizes: keep whatever holds the key outside the agent's environment, so that <span class="attested">the agent never sees the credential itself</span>. <span class="caveat"><span class="chip">in practice</span><span class="cav"><b>in practice</b>
+  <p data-for="architect engineer">Anthropic ships the other half, the one about the key, in its own highest-trust deployment. GitHub credentials never enter the machine the agent runs on. That machine holds a short-lived, session-scoped credential; a proxy attaches the real one on the far side, and refuses anything that is not a branch push. The pattern generalizes: keep whatever holds the key outside the agent's environment, so that <span class="attested">the agent never sees the credential itself</span>. <span class="caveat"><span class="chip">in practice</span><span class="cav"><b>in practice</b>
     <span class="l">Also a vendor describing itself, and worth the same discount. This is Anthropic's own deployment of its own product, not a component you can buy and drop in.</span>
     <span class="l">Its value is as an existence proof: the pattern is operable at scale, by people who had every incentive to take the easier route and did not. You would be rebuilding it, not purchasing it.</span>
   </span></span></p>
@@ -537,18 +537,18 @@
 
   <p>In November 2026 the OCC published a supervisory framework for examiners looking at highly capable AI systems. Two lines are worth having to hand. Broad credentials or permissions could allow a <span class="tainted">compromised or manipulated agent</span> to cause fraud. And agent identities, credentials, logs and data use may be governed in a manner comparable to privileged users.</p>
 
-  <p>A banking regulator has written down that an agent is a privileged user and that manipulation is a fraud vector &mdash; the whole argument, in a supervisory document, before most institutions have one in production.</p>
+  <p>A banking regulator has written down that an agent is a privileged user and that manipulation is a fraud vector. That is the whole argument, in a supervisory document, before most institutions have an agent in production.</p>
 
   <div data-for="architect engineer">
-    <p>In Canada, OSFI's Guideline E-23 takes effect on 1 May 2027. It reaches agentic AI the way it reaches everything else, through a deliberately technology-neutral definition of a model; the phrase "agentic AI" does not appear in it. What matters here is the kind of approval it describes &mdash; a designated model approver signing off a model for use across its lifecycle. That is governance approval, not transactional approval. E-23 will tell you whether you were allowed to deploy the agent. It will not tell you whether this particular transfer was authorized. The gap between those two sentences is exactly where resource-side enforcement has to live.</p>
+    <p>In Canada, OSFI's Guideline E-23 takes effect on 1 May 2027. It reaches agentic AI the way it reaches everything else, through a deliberately technology-neutral definition of a model; the phrase "agentic AI" does not appear in it. What matters here is the kind of approval it describes: a designated model approver signing off a model for use across its lifecycle. That is governance approval. E-23 will tell you whether you were allowed to deploy the agent, and it will not tell you whether this particular transfer was authorized. Resource-side enforcement has to live in the gap between those two.</p>
   </div>
 
   <div data-for="engineer">
-    <p>The OCC bulletin is a resource for examiners rather than binding expectation, and it says explicitly that supervisors should not treat these systems as a separate risk category &mdash; classification should rest on potential consequences, transfer of agency, and degree of human oversight rather than on technical sophistication. "Transfer of agency" is a good phrase and I intend to steal it.</p>
-    <p>The Bank of England, PRA and FCA published joint effective practices on AI and cyber resilience on 19 November 2026 &mdash; effective practices, not formal expectations. They list AI agents among identity-based exposures alongside human identities, call for least privilege and just-in-time privileged access, and make a point that pairs with everything above: human oversight must be "meaningful, risk-based and capable of changing outcomes," and reviewers must guard against automation bias. OWASP arrives at the same place from the other direction, warning that approval must show the exact action rather than a summary, and that approval fatigue degrades reviewers over time.</p>
+    <p>The OCC bulletin is a resource for examiners rather than binding expectation, and it says explicitly that supervisors should not treat these systems as a separate risk category; classification should rest on potential consequences, transfer of agency, and degree of human oversight rather than on technical sophistication. "Transfer of agency" is a good phrase and I intend to steal it.</p>
+    <p>The Bank of England, PRA and FCA published joint effective practices on AI and cyber resilience on 19 November 2026. These are effective practices, not formal expectations. They list AI agents among identity-based exposures alongside human identities, call for least privilege and just-in-time privileged access, and make a point that pairs with everything above: human oversight must be "meaningful, risk-based and capable of changing outcomes," and reviewers must guard against automation bias. OWASP arrives at the same place from the other direction, warning that approval must show the exact action rather than a summary, and that approval fatigue degrades reviewers over time.</p>
   </div>
 
-  <p>Which leads to the one thing worth saying about the human in the loop. A person shown a summary and asked to click yes is not a control. They are a signature.</p>
+  <p>That leaves the human in the loop. A person shown a summary and asked to click yes is not a control. They are a signature.</p>
 
   <!-- ===================== 10 ===================== -->
   <h2 id="test"><span class="num">10</span>The test</h2>
@@ -566,10 +566,10 @@
   <p>A confirmation box in the tool fails it. A rule in a settings file fails it. A second model reviewing the first one's work fails it twice. A system that accepts one specific action, agreed in advance, and refuses everything else, passes.</p>
 
   <div data-for="architect engineer">
-    <p>Put precisely: an authorization server that issues a token scoped to one transfer of one amount to one account, and a resource server that refuses anything else, passes. Everything in the harness is defence in depth on top of that, which is worth having and is not the thing holding the weight.</p>
+    <p>In precise terms, an authorization server that issues a token scoped to one transfer of one amount to one account, and a resource server that refuses anything else, passes. Everything in the harness is defence in depth on top of that, which is worth having and is not the thing holding the weight.</p>
   </div>
 
-  <p>So: what if your AI goes rogue? If the architecture is right, it submits a request, the request is refused, and somebody reads a log that names the person it was acting for. The interesting work is making that the boring outcome.</p>
+  <p>So, what if your AI goes rogue? If the architecture is right, it submits a request, the request is refused, and somebody reads a log that names the person it was acting for. The interesting work is making that the boring outcome.</p>
 
   <p>The agents will keep getting more capable. They will not get any more accountable. Design for the second fact.</p>
 
