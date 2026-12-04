@@ -34,13 +34,13 @@
   // what the reader sees for each tier; 'business' stays the key in the markup and in analytics
   var LABEL = { business: 'Executive', architect: 'Architect', engineer: 'Engineer' };
   var LEVEL = {
-    business:  'The argument, the risk and who answers for it. Terms are explained where they appear.',
+    business:  'The argument, the risk and who answers for it. Underlined terms open a short explanation.',
     architect: 'Adds the standards by name, the design trade-offs and the full diagrams.',
     engineer:  'Adds clause-level detail, verbatim quotes and the sourcing notes.'
   };
   function tierOf(word){ return word === 'executive' ? 'business' : (TIERS.indexOf(word) > -1 ? word : null); }
   var NOTES = {
-    business:  'Plain language. Terms are explained where they appear.',
+    business:  'Plain language. Dotted terms have definitions.',
     architect: 'Standards named, trade-offs argued. Dotted terms have definitions.',
     engineer:  'Everything: clause detail, verbatim quotes, sourcing notes.'
   };
@@ -75,7 +75,7 @@
         if ((f && f.split(/\s+/).indexOf(t) === -1) || (n && n.split(/\s+/).indexOf(t) > -1) ||
             (v && ((v === 'simple') !== (t === 'business')))) x.remove();
       });
-      $$(t !== 'business' ? '.gloss .d' : '.gloss.tip .d', c).forEach(function(x){ x.remove(); });
+      $$('.gloss .d', c).forEach(function(x){ x.remove(); });
       total += words(c);
     });
     return total;
@@ -101,8 +101,8 @@
     else if (r.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - r.right;
     if (shift) panel.style.marginLeft = Math.round(shift) + 'px';
   }
-  // a gloss is a popover for architects; for executives only when it is marked .tip (otherwise inline); never for engineers
-  function glossIsPopover(g){ var t = tier(); return !debugOn() && t !== 'engineer' && (t !== 'business' || g.classList.contains('tip')); }
+  // a gloss is a popover for executives and architects; engineers get the bare term; debug shows every definition inline
+  function glossIsPopover(){ var t = tier(); return !debugOn() && t !== 'engineer'; }
   function wirePopover(host, panelSel, enabled){
     var panel = $(panelSel, host);
     function toggle(e){
@@ -122,14 +122,14 @@
     host.addEventListener('mouseenter', function(){ clamp(panel); });
     host.addEventListener('focusin', function(){ clamp(panel); });
   }
-  glosses.forEach(function(g){ wirePopover(g, '.d', function(){ return glossIsPopover(g); }); });
+  glosses.forEach(function(g){ wirePopover(g, '.d', glossIsPopover); });
   caveats.forEach(function(c){
     if (!$('button', c)) c.setAttribute('tabindex', '0');
     wirePopover(c, '.cav', function(){ return true; });
   });
   function refreshGlossFocus(){
     glosses.forEach(function(g){
-      if (glossIsPopover(g)) g.setAttribute('tabindex','0'); else g.removeAttribute('tabindex');
+      if (glossIsPopover()) g.setAttribute('tabindex','0'); else g.removeAttribute('tabindex');
     });
   }
   D.addEventListener('click', closeAllPops);
@@ -488,7 +488,7 @@
       '<div class="bd"><h2 id="chooser-h">How do you want to read this?</h2>' +
       '<p class="sub">One article, three levels. Each one <em>adds</em> to the last; nothing is rewritten and nothing contradicts. ' +
       'You can change it at any point from the bar at the top.</p><div class="pick">' +
-      '<button type="button" data-pick="business"><span class="nm">EXECUTIVE</span>The argument, the risk and who answers for it. No standards numbers, no token formats. Terms are explained where they appear.</button>' +
+      '<button type="button" data-pick="business"><span class="nm">EXECUTIVE</span>The argument, the risk and who answers for it. No standards numbers, no token formats. Underlined terms open a short explanation.</button>' +
       '<button type="button" data-pick="architect"><span class="nm">ARCHITECT</span>Adds the standards by name, the design trade-offs and the full diagrams. Assumes you know the vocabulary.</button>' +
       '<button type="button" data-pick="engineer"><span class="nm">ENGINEER</span>Adds clause-level detail, verbatim quotes, and the places where vendor documentation contradicts vendor marketing.</button>' +
       '</div></div><div class="ft"><span>Your choice goes in the URL</span><button type="button" data-skip>close</button></div></dialog>');

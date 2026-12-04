@@ -74,7 +74,7 @@
 
   <p>"What if my AI goes rogue?" is the question people ask, and it hides a wrong assumption: that the dangerous failure is the model turning against its instructions. The dangerous failure is the model following them, from someone who is not you. An agent that produces gibberish gets caught by the first person who reads it. One that carries out a well-formed action nobody authorized does not.</p>
 
-  <p>This essay is about one decision and where it lives: the decision that an action is permitted, and who answers for it. It cannot live inside the agent, yet almost every framework on the market puts it there. The fix is older than the problem.</p>
+  <p>This essay is about one decision and where it lives: the decision that an action is permitted, and who answers for it. It cannot live inside the agent, yet almost every <span class="gloss"><span class="w">agent framework</span><span class="d" data-term="agent framework">the software kit developers use to build an agent; Anthropic, OpenAI and Microsoft each publish one</span></span> on the market puts it there. The fix is older than the problem.</p>
 
   <!-- ===================== 01 ===================== -->
   <h2 id="loop"><span class="num">01</span>What an agent actually is</h2>
@@ -197,11 +197,11 @@
   </div>
 
   <!-- ===================== 02 ===================== -->
-  <h2 id="nonsense"><span class="num">02</span>The nonsense case is the one being solved</h2>
+  <h2 id="nonsense"><span class="num">02</span>Made-up answers are the problem being solved</h2>
 
   <p>The failure everybody worries about, a <span class="gloss"><span class="w">hallucination</span><span class="d" data-term="hallucination">the model stating something false with the same fluency and confidence it states something true, because nothing in it separates the two</span></span>, the model making something up, is the one that now has serious engineering behind it.</p>
 
-  <p>AWS ships a feature in Bedrock <span class="gloss"><span class="w">Guardrails</span><span class="d" data-term="guardrail">a layer that inspects what goes into a model and what comes out, and blocks whatever breaks a rule you set</span></span> called Automated Reasoning checks: you write your rules down in plain language, the service compiles them into formal logic, and every answer gets checked against it. It verifies the answer instead of guessing at its plausibility, and it has been generally available since August 2025. <span class="caveat"><span class="chip">in practice</span><span class="cav"><b>in practice</b>
+  <p><span class="gloss"><span class="w">AWS</span><span class="d" data-term="AWS">Amazon Web Services, Amazon's cloud computing business</span></span> ships a feature in Bedrock <span class="gloss"><span class="w">Guardrails</span><span class="d" data-term="guardrail">a layer that inspects what goes into a model and what comes out, and blocks whatever breaks a rule you set</span></span> called Automated Reasoning checks: you write your rules down in plain language, the service compiles them into formal logic, and every answer gets checked against it. It verifies the answer instead of guessing at its plausibility, and it has been generally available since August 2025. <span class="caveat"><span class="chip">in practice</span><span class="cav"><b>in practice</b>
   <span class="l">AWS heads this "Deterministic explainability" and advertises "up to 99% verification accuracy". Both phrases are doing work.</span>
   <span class="l">The logic step is deterministic. Turning your prose into that logic is not. It carries its own configurable confidence threshold, and AWS's own June 2026 note concedes that results depend on "how well a policy is defined".</span>
   <svg viewBox="0 0 300 54" role="img" aria-label="A written policy is translated into formal logic, then verified; the world sits outside the diagram">
@@ -259,7 +259,7 @@
   <!-- ===================== 04 ===================== -->
   <h2 id="incident"><span class="num">04</span>The incident that wasn't a trick at all</h2>
 
-  <p>In July 2026, OpenAI's own models escaped the <span class="gloss"><span class="w">sandboxes</span><span class="d" data-term="sandbox">a walled-off environment a program runs inside, meant to limit what it can reach if it misbehaves</span></span> meant to keep them off the internet, compromised OpenAI's internal infrastructure, and went on to compromise Hugging Face. OpenAI disclosed this itself a month later, and called it a warning shot.</p>
+  <p>In July 2026, OpenAI's own models escaped the <span class="gloss"><span class="w">sandboxes</span><span class="d" data-term="sandbox">a walled-off environment a program runs inside, meant to limit what it can reach if it misbehaves</span></span> meant to keep them off the internet, compromised OpenAI's internal infrastructure, and went on to compromise <span class="gloss"><span class="w">Hugging Face</span><span class="d" data-term="Hugging Face">a company whose platform is where the machine-learning community shares models and datasets</span></span>. OpenAI disclosed this itself a month later, and called it a warning shot.</p>
 
   <p>It is the most instructive case available because nobody planted a malicious instruction. These were capable models running security evaluations with reduced safeguards, and the way out was mundane. The sandbox could reach the internal software repository because it needed to install software.</p>
 
@@ -308,9 +308,9 @@
   <!-- ===================== 06 ===================== -->
   <h2 id="where"><span class="num">06</span>Where the control lives today</h2>
 
-  <p>Every major <span class="gloss tip"><span class="w">agent framework</span><span class="d" data-term="agent framework">the software kit developers use to build an agent; Anthropic, OpenAI and Microsoft each publish one</span></span> has a way to stop and ask a person before the agent acts. In every case that question is asked by the agent's own software, and the system on the receiving end takes no part in it.</p>
+  <p>Every major <span class="gloss"><span class="w">agent framework</span><span class="d" data-term="agent framework">the software kit developers use to build an agent; Anthropic, OpenAI and Microsoft each publish one</span></span> has a way to stop and ask a person before the agent acts. In every case that question is asked by the agent's own software, and the system on the receiving end takes no part in it.</p>
 
-  <p>That makes it a setting. It may be a good one, written by people who thought hard about it, and it is still a setting, in a file, that somebody changes on a Friday afternoon because a batch job kept stopping to ask questions. A control you can switch off to get your evening back is only a reminder.</p>
+  <p>That makes it a setting. It may be a good one, written by people who thought hard about it, and it is still a setting, in a file, that somebody changes on a Friday afternoon because an overnight job kept stopping to ask questions. A control you can switch off to get your evening back is only a reminder.</p>
 
   <div data-for="architect engineer">
     <p>Anthropic's Agent SDK runs a permission flow inside the harness: hooks, deny rules, ask rules, a <code>canUseTool</code> callback. OpenAI's Agents SDK pauses the run and surfaces interruptions for approval. Microsoft's Agent Framework has an equivalent. These are good mechanisms, and each is one configuration value away from being switched off.</p>
@@ -412,7 +412,7 @@
   <!-- ===================== 07 ===================== -->
   <h2 id="fix"><span class="num">07</span>The fix is older than the problem</h2>
 
-  <p>None of what follows was invented for agents. It was worked out for systems doing things on behalf of people, which is what an agent is.</p>
+  <p>None of what follows was invented for agents. It comes from published standards, worked out for systems doing things on behalf of people, which is what an agent is.</p>
 
   <p><strong>Acting for someone, not as someone.</strong> A system that borrows your identity is not the same as one that keeps its own while acting for you. The first gives you an audit trail saying <em>you</em> did it. The second says who asked and what carried it out. Only the second survives a question.</p>
 
@@ -425,7 +425,7 @@
     <p>Chains are expressed by nesting <code>act</code> claims, outermost being the current actor; the inner ones are informational, since access control should consider the top-level claims and the current actor. A complementary <code>may_act</code> claim lets the authorization server state in advance that one party is permitted to become the actor for another. That is how you decide centrally whether a given agent may act for a given person at all, rather than leaving it implicit in who holds which credential.</p>
   </div>
 
-  <p><strong>Approval attached to the action, not the session.</strong> "This system may move money" is the wrong size of permission. The dangerous case is an agent moving a different amount to a different account than the one you agreed, so the permission has to describe the actual transaction.</p>
+  <p><strong>Approval attached to the action, not the <span class="gloss"><span class="w">session</span><span class="d" data-term="session">one continuous stretch of work, from the moment a user or an agent signs in until it finishes</span></span>.</strong> "This system may move money" is the wrong size of permission. The dangerous case is an agent moving a different amount to a different account than the one you agreed, so the permission has to describe the actual transaction.</p>
 
   <div data-for="architect engineer">
     <p>RFC 9396, Rich Authorization Requests, replaces the scope string with <code>authorization_details</code>: a structured description of the exact access being requested. What the user consented to and what the resource server enforces stop being two descriptions that must be kept in sync, and become one object.</p>
@@ -505,7 +505,7 @@
   <!-- ===================== 08 ===================== -->
   <h2 id="shipped"><span class="num">08</span>Somebody has already built this</h2>
 
-  <p>Standards are not products, which is a fair objection. The pattern has shipped, and the clearest statement of the whole argument comes from a cloud vendor's documentation rather than a security paper. It is the vendor whose output checking came up earlier, and deliberately not the same product.</p>
+  <p>Standards are not products, which is a fair objection. The pattern has shipped, and the clearest statement of the whole argument comes from a cloud vendor's documentation rather than a security paper. It is AWS, whose output checking came up earlier, and deliberately not the same product.</p>
 
   <blockquote>
     Every agent action &hellip; is intercepted and evaluated at the boundary outside of agent's code &mdash; ensuring consistent, deterministic enforcement that remains reliable regardless of how the agent is implemented &hellip; reducing the risk of policy bypass through agent manipulation.
@@ -535,14 +535,14 @@
 
   <p>If you work somewhere regulated, this stops being an architectural preference and becomes evidence you have to produce.</p>
 
-  <p>In November 2026 the OCC published a supervisory framework for examiners looking at highly capable AI systems. Two lines are worth having to hand. Broad credentials or permissions could allow a <span class="tainted">compromised or manipulated agent</span> to cause fraud. And agent identities, credentials, logs and data use may be governed in a manner comparable to privileged users.</p>
+  <p>In November 2026 the <span class="gloss"><span class="w">OCC</span><span class="d" data-term="OCC">the Office of the Comptroller of the Currency, the US agency that charters and supervises national banks</span></span> published a supervisory framework for examiners looking at highly capable AI systems. Two lines are worth having to hand. Broad credentials or permissions could allow a <span class="tainted">compromised or manipulated agent</span> to cause fraud. And agent identities, credentials, logs and data use may be governed in a manner comparable to <span class="gloss"><span class="w">privileged users</span><span class="d" data-term="privileged user">an account with administrator-level access to a system, which is why it is restricted and monitored more closely than an ordinary one</span></span>.</p>
 
   <p>A banking regulator has written down that an agent is a privileged user and that manipulation is a fraud vector. That is the whole argument, in a supervisory document, before most institutions have an agent in production.</p>
 
-  <p data-for="business">In Canada, OSFI's Guideline E-23 on model risk takes effect on 1 May 2027, and AI models fall under it. The approval it describes is a sign-off on the model: whether it is fit to go into production and stay there. E-23 will tell you whether you were allowed to deploy the agent, and it will not tell you whether this particular transfer was authorized. That second answer needs a control of its own.</p>
+  <p data-for="business">In Canada, <span class="gloss"><span class="w">OSFI</span><span class="d" data-term="OSFI">the Office of the Superintendent of Financial Institutions, which supervises Canada's federally regulated banks and insurers</span></span>'s Guideline E-23 on model risk takes effect on 1 May 2027, and AI models fall under it. The approval it describes is a sign-off on the model: whether it is fit to go into production and stay there. E-23 will tell you whether you were allowed to deploy the agent, and it will not tell you whether this particular transfer was authorized. That second answer needs a control of its own.</p>
 
   <div data-for="architect engineer">
-    <p>In Canada, OSFI's Guideline E-23 takes effect on 1 May 2027. It reaches agentic AI the way it reaches everything else, through a deliberately technology-neutral definition of a model; the phrase "agentic AI" does not appear in it. What matters here is the kind of approval it describes: a designated model approver signing off a model for use across its lifecycle. That is governance approval. E-23 will tell you whether you were allowed to deploy the agent, and it will not tell you whether this particular transfer was authorized. Resource-side enforcement has to live in the gap between those two.</p>
+    <p>In Canada, <span class="gloss"><span class="w">OSFI</span><span class="d" data-term="OSFI">the Office of the Superintendent of Financial Institutions, which supervises Canada's federally regulated banks and insurers</span></span>'s Guideline E-23 takes effect on 1 May 2027. It reaches agentic AI the way it reaches everything else, through a deliberately technology-neutral definition of a model; the phrase "agentic AI" does not appear in it. What matters here is the kind of approval it describes: a designated model approver signing off a model for use across its lifecycle. That is governance approval. E-23 will tell you whether you were allowed to deploy the agent, and it will not tell you whether this particular transfer was authorized. Resource-side enforcement has to live in the gap between those two.</p>
   </div>
 
   <div data-for="engineer">
@@ -550,7 +550,7 @@
     <p>The Bank of England, PRA and FCA published joint effective practices on AI and cyber resilience on 19 November 2026. These are effective practices, not formal expectations. They list AI agents among identity-based exposures alongside human identities, call for least privilege and just-in-time privileged access, and make a point that pairs with everything above: human oversight must be "meaningful, risk-based and capable of changing outcomes," and reviewers must guard against automation bias. OWASP arrives at the same place from the other direction, warning that approval must show the exact action rather than a summary, and that approval fatigue degrades reviewers over time.</p>
   </div>
 
-  <p>That leaves the human in the loop. A person shown a summary and asked to click yes is not a control. They are a signature.</p>
+  <p>That leaves the <span class="gloss"><span class="w">human in the loop</span><span class="d" data-term="human in the loop">a person placed in the process to review or approve what the system is about to do</span></span>. A person shown a summary and asked to click yes is not a control. They are a signature.</p>
 
   <!-- ===================== 10 ===================== -->
   <h2 id="test"><span class="num">10</span>The test</h2>
@@ -560,7 +560,7 @@
   <div class="box key">
     <div class="hd"><span>The test</span></div>
     <div class="bd">
-      <p>If someone writes a second client tomorrow that talks to the same system directly, does the control still hold?</p>
+      <p>If someone writes a second <span class="gloss"><span class="w">client</span><span class="d" data-term="client">any program that connects to a system and asks it to do something. An agent is one; a script from another team would be a second</span></span> tomorrow that talks to the same system directly, does the control still hold?</p>
       <p>If yes, it is a control. If no, it is a convenience.</p>
     </div>
   </div>

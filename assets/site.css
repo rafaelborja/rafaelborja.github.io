@@ -309,16 +309,12 @@ pre code{border:0;padding:0;background:none;font-size:inherit}
 .gloss .d img{display:block;width:100%;height:auto;margin:0 0 .5rem}
 .gloss .d .l{display:block;margin-top:.35rem;font-family:var(--mono);font-size:.625rem;color:var(--muted)}
 
-body[data-tier="business"] .gloss:not(.tip),
 body.debug .gloss{border-bottom:0;cursor:inherit}
-body[data-tier="business"] .gloss:not(.tip) .d,
 body.debug .gloss .d{display:inline;position:static;transform:none;width:auto;
   border:0;background:none;box-shadow:none;padding:0;
   font-size:inherit;line-height:inherit;color:var(--muted);cursor:inherit}
-body[data-tier="business"] .gloss:not(.tip) .d::before,
 body.debug .gloss .d::before{content:" (";display:inline;margin:0;
   font:inherit;letter-spacing:0;text-transform:none;color:inherit}
-body[data-tier="business"] .gloss:not(.tip) .d::after,
 body.debug .gloss .d::after{content:")"}
 
 body[data-tier="engineer"]:not(.debug) .gloss{border-bottom:0;cursor:inherit}
