@@ -184,7 +184,7 @@
   <p>The useful agent is the dangerous one. To earn its keep it needs your private data, it has to read things from outside, and it has to be able to act. Any two of those are survivable. All three is the job description.</p>
 
   <div data-for="architect engineer">
-    <p>OWASP says so plainly in the 2026 edition of its Top 10, where <span class="gloss"><span class="w">prompt injection</span><span class="d" data-term="prompt injection">getting a model to follow instructions planted in something it reads, such as a web page, a document or a support ticket, instead of the ones you gave it</span></span> is still the first entry:</p>
+    <p><span class="gloss"><span class="w">OWASP</span><span class="d" data-term="OWASP">the Open Worldwide Application Security Project, which describes itself as the world's largest nonprofit foundation for software security. Its Top 10 lists are the standard starting point for naming software risks; ignoring them is a risk in itself</span></span> says so plainly in the 2026 edition of its Top 10, where <span class="gloss"><span class="w">prompt injection</span><span class="d" data-term="prompt injection">getting a model to follow instructions planted in something it reads, such as a web page, a document or a support ticket, instead of the ones you gave it</span></span> is still the first entry:</p>
     <blockquote>
       LLMs make no architectural distinction between "instructions" and "data" &hellip; there is no clean equivalent to parameterized queries &hellip; Defense is therefore architectural rather than interceptive.
       <cite>OWASP LLM01:2026, Prompt Injection</cite>
@@ -308,7 +308,7 @@
   <!-- ===================== 06 ===================== -->
   <h2 id="where"><span class="num">06</span>Where the control lives today</h2>
 
-  <p>Every major agent framework has an approval mechanism, and in every case it belongs to the application doing the asking, not to the system being protected.</p>
+  <p>Every major <span class="gloss tip"><span class="w">agent framework</span><span class="d" data-term="agent framework">the software kit developers use to build an agent; Anthropic, OpenAI and Microsoft each publish one</span></span> has a way to stop and ask a person before the agent acts. In every case that question is asked by the agent's own software, and the system on the receiving end takes no part in it.</p>
 
   <p>That makes it a setting. It may be a good one, written by people who thought hard about it, and it is still a setting, in a file, that somebody changes on a Friday afternoon because a batch job kept stopping to ask questions. A control you can switch off to get your evening back is only a reminder.</p>
 

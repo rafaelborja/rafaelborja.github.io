@@ -75,7 +75,7 @@
         if ((f && f.split(/\s+/).indexOf(t) === -1) || (n && n.split(/\s+/).indexOf(t) > -1) ||
             (v && ((v === 'simple') !== (t === 'business')))) x.remove();
       });
-      if (t !== 'business') $$('.gloss .d', c).forEach(function(x){ x.remove(); });
+      $$(t !== 'business' ? '.gloss .d' : '.gloss.tip .d', c).forEach(function(x){ x.remove(); });
       total += words(c);
     });
     return total;
@@ -101,7 +101,8 @@
     else if (r.right > window.innerWidth - pad) shift = (window.innerWidth - pad) - r.right;
     if (shift) panel.style.marginLeft = Math.round(shift) + 'px';
   }
-  function glossIsPopover(){ var t = tier(); return !debugOn() && t !== 'business' && t !== 'engineer'; }
+  // a gloss is a popover for architects; for executives only when it is marked .tip (otherwise inline); never for engineers
+  function glossIsPopover(g){ var t = tier(); return !debugOn() && t !== 'engineer' && (t !== 'business' || g.classList.contains('tip')); }
   function wirePopover(host, panelSel, enabled){
     var panel = $(panelSel, host);
     function toggle(e){
@@ -121,14 +122,14 @@
     host.addEventListener('mouseenter', function(){ clamp(panel); });
     host.addEventListener('focusin', function(){ clamp(panel); });
   }
-  glosses.forEach(function(g){ wirePopover(g, '.d', glossIsPopover); });
+  glosses.forEach(function(g){ wirePopover(g, '.d', function(){ return glossIsPopover(g); }); });
   caveats.forEach(function(c){
     if (!$('button', c)) c.setAttribute('tabindex', '0');
     wirePopover(c, '.cav', function(){ return true; });
   });
   function refreshGlossFocus(){
     glosses.forEach(function(g){
-      if (glossIsPopover()) g.setAttribute('tabindex','0'); else g.removeAttribute('tabindex');
+      if (glossIsPopover(g)) g.setAttribute('tabindex','0'); else g.removeAttribute('tabindex');
     });
   }
   D.addEventListener('click', closeAllPops);
