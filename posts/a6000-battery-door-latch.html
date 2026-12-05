@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A printed latch for my Sony a6000 battery door — Rafael Borja</title>
-<meta name="description" content="The battery door of my Sony a6000 would not stay shut: the door was fine, the small sliding latch was gone. I measured the hole it left and printed a one-piece latch that drops in from outside. Two test prints, twelve parts, one kept.">
+<title>When a small part breaks, print the part — Rafael Borja</title>
+<meta name="description" content="When something small breaks, you can often print just the piece that broke. How I fixed the battery door of my Sony a6000, in five steps you can reuse: find the piece, measure the hole, keep it simple, print a test set, try and print again. Files included.">
 <meta name="author" content="Rafael Borja">
 <link rel="canonical" href="https://rafaelborja.github.io/posts/a6000-battery-door-latch.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rafael Borja — diário de bordo">
-<meta property="og:title" content="A printed latch for my Sony a6000 battery door">
+<meta property="og:title" content="When a small part breaks, print the part">
 <meta property="og:description" content="The door was fine. The latch was gone. So I printed 0.2 grams of plastic.">
 <meta property="og:url" content="https://rafaelborja.github.io/posts/a6000-battery-door-latch.html">
 <meta property="og:image" content="https://rafaelborja.github.io/assets/og/a6000-battery-door-latch.png">
@@ -38,8 +38,8 @@
 <header class="masthead">
   <div class="wrap">
     <p class="kicker">Family &middot; build</p>
-    <h1>A printed latch for my Sony a6000 battery door</h1>
-    <p class="standfirst">The door was fine. The small sliding latch in the middle of it was gone, and I found nobody selling just that. Two test prints later, the door closes again.</p>
+    <h1>When a small part breaks, print the part</h1>
+    <p class="standfirst">My camera&rsquo;s battery door stopped closing. The fix was 0.2 grams of plastic. Here is how it went, step by step, so you can try it on whatever breaks next in your house.</p>
     <p class="byline"><span>4 December 2026</span><span>Montr&eacute;al</span><span data-meta></span>  <!-- reading time + figure count, filled in by site.js -->
       <span class="tags"><a href="../index.html#tag=3d-printing">3d-printing</a><a href="../index.html#tag=repair">repair</a></span></p>
   </div>
@@ -54,11 +54,28 @@
 <article>
 <div class="wrap">
 
-  <p class="lead-in">The battery door of my Sony a6000 stopped staying shut. The door was still on the camera, hinge and spring included. What had gone was the small sliding latch in the middle of it, with a chip of the rim, and the plastic around the slot had cracked.</p>
+  <p class="lead-in">The Sony a6000 came out in 2014 for about US$650, body only, or about US$800 with the kit lens. Mine still works. What stopped working was the battery door: it would not stay shut.</p>
 
-  <h2 id="the-missing-part"><span class="num">01</span>A door with a hole in it</h2>
+  <figure class="photo">
+    <figcaption>The camera: a Sony a6000</figcaption>
+    <div class="fig-body"><img src="../assets/img/a6000-camera-model.png" alt="A 3D model of a Sony a6000 camera with its lens, seen from above at an angle" width="782" height="642" loading="lazy"></div>
+    <p class="credit">3D model: source to be confirmed</p>
+  </figure>
 
-  <p>Sony's latch is a slider with a spring, held inside the door under a clipped-on metal plate. Mine left an empty slot. I looked for a printable replacement and found none, and I did not want to open a working camera for a part smaller than a paper clip.</p>
+  <div class="todo"><b>CHANGE-ME &middot; for Rafael</b>Where does this camera image come from? It needs a source and a licence before it goes online.</div>
+
+  <p>I did not want to open a working camera, and I was not going to buy a new one for a door. So I tried something else: print only the piece that broke. Here is the process, because it works for more than cameras.</p>
+
+  <div class="box">
+    <div class="hd"><span>The process</span><span class="for">five steps</span></div>
+    <div class="bd">
+      <p><b>1.</b> Find the piece that broke. <b>2.</b> Measure the hole, not the part. <b>3.</b> Design the simplest piece that does the job. <b>4.</b> Print a test set, not a part. <b>5.</b> Try it, write down what is wrong, print again.</p>
+    </div>
+  </div>
+
+  <h2 id="the-piece"><span class="num">01</span>Find the piece that broke</h2>
+
+  <p>The door was fine: still on the camera, hinge and spring included. What had gone was the small sliding latch in the middle of it, with a chip of the rim. Sony&rsquo;s latch is a slider with a spring, held inside the door under a clipped-on metal plate. I found nobody selling just that, and no printable model of it either.</p>
 
   <figure class="photo">
     <figcaption>Before: the slot where the latch used to be</figcaption>
@@ -66,11 +83,15 @@
     <p class="credit">Photo: Rafael Borja</p>
   </figure>
 
+  <p>That is the step people skip. The broken thing is usually a small part of a thing that still works.</p>
+
   <h2 id="the-hole"><span class="num">02</span>Measure the hole, not the part</h2>
 
-  <p>There was no old part to copy, so I measured the hole it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers were set to inches, so for a while it was 0.61 by 0.19. Photos gave the rest, roughly.</p>
+  <p>There was no old part to copy, so I measured the space it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers were set to inches, so for a while it was 0.61 by 0.19. Photos gave the rest, roughly.</p>
 
-  <p>The idea is one piece that drops in from outside, through the slot: a low tail, a raised knob, a low tongue. The tongue slides between the plastic of the door and the metal plate behind it, comes out at the door's edge and goes under the lip of the camera body. Forward locks, back opens. No spring, no glue, no screws. Friction keeps it where I leave it.</p>
+  <h2 id="simple"><span class="num">03</span>Design the simplest piece that does the job</h2>
+
+  <p>One piece that drops in from outside, through the slot: a low tail, a raised knob, a low tongue. The tongue slides between the plastic of the door and the metal plate behind it, and goes under the lip of the camera body. Forward locks, back opens. No spring, no glue, no screws. Friction keeps it where I leave it.</p>
 
   <figure>
     <figcaption>Fig 1 &mdash; the latch inside the door, locked</figcaption>
@@ -97,15 +118,17 @@
     <p class="fig-note">Hinge on the left, free edge on the right. The long tail stays under the plastic, so the part cannot fall out.</p>
   </figure>
 
-  <h2 id="two-prints"><span class="num">03</span>Two prints, twelve parts</h2>
+  <p>My first idea was bigger: a whole new door, drawn from photos found online. It was never printed. The missing piece was enough.</p>
 
-  <p>The gap between the plastic and the metal plate was a guess. So the first print was a test set: six latches on one plate, three tongue thicknesses by two lengths, with grooves on the knob to tell them apart.</p>
+  <h2 id="test-set"><span class="num">04</span>Print a test set, not a part</h2>
 
-  <p>It worked, and it showed three mistakes. The part was a little narrow. The tail was too short, so it could fall out. And the three long ones were too long.</p>
+  <p>One measurement was a guess: the gap between the plastic and the metal plate. So the first print was six latches on one plate, three thicknesses by two lengths, with grooves on the knob to tell them apart. Six guesses on one plate take one trip to the printer.</p>
 
-  <p>The second set fixed them: wider, the short length only, and a tail three times longer, 6.2&nbsp;mm instead of 2. A tail that long no longer drops through the slot behind the knob, so the knob shrank from 11 to 9&nbsp;mm. Six more parts. The one in the camera now is the thinnest and the widest: a 0.8&nbsp;mm tongue, 4.8&nbsp;mm wide, 24.3&nbsp;mm long, <b>about 0.2&nbsp;g of plastic</b>.</p>
+  <h2 id="again"><span class="num">05</span>Try it, write down what is wrong, print again</h2>
 
-  <p>Before both there was a drawing of a whole new door, made from photos found online. It was never printed. The fix turned out to be the missing piece, not the door.</p>
+  <p>The first set worked, and it showed three mistakes. The part was a little narrow. The tail was too short, so it could fall out. And the long ones were too long.</p>
+
+  <p>The second set fixed them: wider, the short length only, and a tail three times longer, 6.2&nbsp;mm instead of 2. Six more parts. The one in the camera now is the thinnest and the widest: a 0.8&nbsp;mm tongue, 4.8&nbsp;mm wide, 24.3&nbsp;mm long, <b>about 0.2&nbsp;g of plastic</b>.</p>
 
   <figure class="photo">
     <figcaption>After: the printed latch in the slot</figcaption>
@@ -119,7 +142,7 @@
     <p class="credit">Photo: Rafael Borja</p>
   </figure>
 
-  <h2 id="material-and-files"><span class="num">04</span>Material and files</h2>
+  <h2 id="material-and-files"><span class="num">06</span>Material and files</h2>
 
   <div class="todo"><b>CHANGE-ME &middot; for Rafael</b>Which filament exactly: ABS or ASA? The next sentence says ABS for now.</div>
 
@@ -134,7 +157,9 @@
     </div>
   </div>
 
-  <h2 id="the-ai-part"><span class="num">05</span>Made with an AI assistant</h2>
+  <p>A camera that cost about US$650, back in service thanks to 0.2&nbsp;grams of plastic. Whatever breaks next, the steps are the same.</p>
+
+  <h2 id="the-ai-part"><span class="num">07</span>Made with an AI assistant</h2>
 
   <p>I did this at home with Claude, an AI assistant. I sent photos and caliper readings, it wrote the script that draws the part, I printed, tried it in the camera and reported back. The idea of printing only the missing piece was mine. It came after the whole-door drawing.</p>
 
@@ -155,6 +180,7 @@
 <section class="sources">
   <h2>Sources</h2>
   <ol>
+    <li>Sony Electronics, press release of 12 February 2014, <a href="https://pbase.com/equipment/image/154557305">as reproduced on pbase</a>: the &alpha;6000 &ldquo;will be available in April 2014&rdquo; with the 16-50mm lens &ldquo;for about $800&rdquo; and &ldquo;as a body for about $650&rdquo;.</li>
     <li>iFixit, <a href="https://www.ifixit.com/Guide/Sony+Alpha+ILCE-6000+battery+cover+plate+repair/109882">Sony Alpha ILCE-6000 battery cover plate repair</a>: how the original latch sits inside the door, under the clipped metal plate.</li>
   </ol>
 </section>
