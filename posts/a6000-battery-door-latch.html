@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dad, you can throw out that piece of wood — Rafael Borja</title>
-<meta name="description" content="When something small breaks, you can often print just the piece that broke. How I fixed the battery door of my Sony a6000, in five steps you can reuse: find the piece, measure the hole, keep it simple, print a test set, try and print again. Files included.">
+<meta name="description" content="My camera's battery door did not survive my kids, and nobody sells the latch. So I measured the hole, printed six guesses, fixed them and printed again: 0.2 grams of ABS. Files included.">
 <meta name="author" content="Rafael Borja">
 <link rel="canonical" href="https://rafaelborja.github.io/posts/a6000-battery-door-latch.html">
 <meta property="og:type" content="article">
@@ -54,26 +54,48 @@
 <article>
 <div class="wrap">
 
-  <p class="lead-in">The Sony a6000 came out in 2014 for about US$650, body only, or about US$800 with the kit lens. Mine still works. What stopped working was the battery door: it would not stay shut.</p>
+  <p class="lead-in">The Sony a6000 came out in 2014 for about US$650, body only, or about US$800 with the kit lens. Mine still works, but its battery door did not survive my kids (the 2017 and 2019 models). It would not stay shut.</p>
 
   <figure class="photo">
     <figcaption>The camera: a Sony a6000</figcaption>
-    <div class="fig-body"><img src="../assets/img/a6000-camera-model.png" alt="A 3D model of a Sony a6000 camera with its lens, seen from above at an angle" width="782" height="642" loading="lazy"></div>
-    <p class="credit">Render: Rafael Borja, from the 3D model <a href="https://grabcad.com/library/sony-a6000-1">&ldquo;SONY A6000&rdquo; by guileman on GrabCAD</a></p>
+    <div class="fig-body"><img src="../assets/img/a6000-camera-model.png" alt="A 3D model of a Sony a6000 camera with its lens" width="470" height="345" loading="lazy"></div>
+    <p class="credit">Render from the 3D model <a href="https://grabcad.com/library/sony-a6000-1">&ldquo;SONY A6000&rdquo; by guileman on GrabCAD</a></p>
   </figure>
 
-  <p>I did not want to open a working camera, and I was not going to buy a new one for a door. So I tried something else: print only the piece that broke. Here is the process, because it works for more than cameras.</p>
+  <p>I did not want to open a working camera, and I was not going to buy a new one for a door. So I tried something else: print only the piece that broke. Here is how it went, because it works for more than cameras.</p>
 
-  <div class="box">
-    <div class="hd"><span>The process</span><span class="for">five steps</span></div>
-    <div class="bd">
-      <p class="steps">Find the piece that broke &rarr; Measure the hole, not the part &rarr; Design by trying &rarr; Print a test set, not a part &rarr; Try it, write down what is wrong, print again</p>
-    </div>
-  </div>
+  <figure>
+    <figcaption>Fig 1 &mdash; the process</figcaption>
+    <div class="fig-body"><svg viewBox="0 0 400 270" role="img" aria-label="Four steps in a loop. One: nothing to buy, no part and no model. Two: measure the hole, 15.5 by 4.8 millimetres. Three: print six guesses on one plate. Four: fix and print again, with an arrow back to step three labelled again. The result: 0.2 grams in the camera.">
+      <rect x="10" y="10" width="170" height="78" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <text x="22" y="30" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".7">STEP 1</text>
+      <text x="22" y="54" font-size="15" font-weight="600" font-family="Public Sans, sans-serif" fill="currentColor">Nothing to buy</text>
+      <text x="22" y="74" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".75">no part, no model</text>
+      <rect x="220" y="10" width="170" height="78" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <text x="232" y="30" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".7">STEP 2</text>
+      <text x="232" y="54" font-size="15" font-weight="600" font-family="Public Sans, sans-serif" fill="currentColor">Measure the hole</text>
+      <text x="232" y="74" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".75">15.5 &#215; 4.8 mm</text>
+      <rect x="220" y="150" width="170" height="78" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <text x="232" y="170" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".7">STEP 3</text>
+      <text x="232" y="194" font-size="15" font-weight="600" font-family="Public Sans, sans-serif" fill="currentColor">Print six guesses</text>
+      <text x="232" y="214" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".75">one plate</text>
+      <rect x="10" y="150" width="170" height="78" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <text x="22" y="170" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".7">STEP 4</text>
+      <text x="22" y="194" font-size="15" font-weight="600" font-family="Public Sans, sans-serif" fill="currentColor">Fix, print again</text>
+      <text x="22" y="214" font-size="12" font-family="Roboto Mono, monospace" fill="currentColor" opacity=".75">until it fits</text>
+      <path d="M 180 49 H 220 M 211 43 L 220 49 L 211 55" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M 305 88 V 150 M 299 141 L 305 150 L 311 141" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M 220 176 H 180 M 189 170 L 180 176 L 189 182" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M 180 206 H 220 M 211 200 L 220 206 L 211 212" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+      <text x="200" y="195" text-anchor="middle" font-size="10" font-family="Roboto Mono, monospace" fill="currentColor">again</text>
+      <path d="M 95 228 V 248 H 120" fill="none" stroke="currentColor" stroke-width="2"/>
+      <text x="126" y="252" font-size="13" font-family="Roboto Mono, monospace" fill="currentColor">0.2 g in the camera</text>
+    </svg></div>
+  </figure>
 
-  <h2 id="the-piece"><span class="num">01</span>Find the piece that broke</h2>
+  <h2 id="the-piece"><span class="num">01</span>No solution available</h2>
 
-  <p>The door was fine: still on the camera, hinge and spring included. What had gone was the small sliding latch in the middle of it, with a chip of the rim. Sony&rsquo;s latch is a slider with a spring, held inside the door under a clipped-on metal plate. I found nobody selling just that, and no printable model of it either.</p>
+  <p>First, the grown-up way: buy the part. The door itself was fine, hinge and spring still in place. Only the small sliding latch in the middle of it was gone, with a chip of the rim. Sony&rsquo;s latch is a slider with a spring, held inside the door under a clipped-on metal plate, and nobody sells it on its own. What you can buy is the whole door, and fitting one means taking the camera apart. A printable model of the latch? None either.</p>
 
   <figure class="photo">
     <figcaption>Before: the slot where the latch used to be</figcaption>
@@ -81,18 +103,20 @@
     <p class="credit">Photo: Rafael Borja</p>
   </figure>
 
-  <p>That is the step people skip. The broken thing is usually a small part of a thing that still works.</p>
+  <p>No solution available. That is usually where the drawer of old screws comes out.</p>
 
-  <h2 id="the-hole"><span class="num">02</span>Measure the hole, not the part</h2>
+  <h2 id="the-hole"><span class="num">02</span>Measure the hole: there is always a solution</h2>
 
-  <p>There was no old part to copy, so I measured the space it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers cost five dollars, the new basic tool of a dad who fixes everything in 2026. They were set to inches, so for a while it was 0.61 by 0.19. Photos gave the rest, roughly.</p>
+  <p>No old part to copy? Measure the hole it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers cost five dollars, part of the new Daddy&rsquo;s fix-it-all kit in 2026. They were set to inches, so for a while it was 0.61 by 0.19.</p>
 
-  <h2 id="simple"><span class="num">03</span>Designing by trying</h2>
+  <p>The rest came from photos. Using the slot as a ruler, the end of the slot is 5.1&nbsp;mm from the edge of the door. The height, 3.2&nbsp;mm, was a guess. Everything else is a choice: how far the latch slides, how far it reaches past the door, how deep the grooves are. About ten numbers in all, and a hole is easier to measure than a part you no longer have.</p>
 
-  <p>One piece that drops in from outside, through the slot: a low tail, a raised knob, a low tongue. The tongue slides between the plastic of the door and the metal plate behind it, and goes under the lip of the camera body. Forward locks, back opens. No spring, no glue, no screws. Friction keeps it where I leave it.</p>
+  <h2 id="trying"><span class="num">03</span>Daddy tries and tries</h2>
+
+  <p>The idea is one piece that drops in from outside, through the slot: a low tail, a raised knob, a low tongue. The tongue slides between the plastic of the door and the metal plate behind it, and goes under the lip of the camera body. Forward locks, back opens. No spring, no glue, no screws. Friction keeps it where I leave it.</p>
 
   <figure>
-    <figcaption>Fig 1 &mdash; the latch inside the door, locked</figcaption>
+    <figcaption>Fig 2 &mdash; the latch inside the door, locked</figcaption>
     <div class="fig-body"><svg viewBox="0 0 600 270" role="img" aria-label="Side view, cut through the door. The printed latch sits in the slot: its tail and its tongue are under the plastic on both sides, the knob fills part of the slot, and the tip of the tongue goes under the lip of the camera body.">
       <rect x="30" y="90" width="94" height="43" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2.5"/>
       <rect x="403" y="90" width="92" height="43" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2.5"/>
@@ -116,19 +140,9 @@
     <p class="fig-note">Hinge on the left, free edge on the right. The long tail stays under the plastic, so the part cannot fall out.</p>
   </figure>
 
-  <p>Nobody gets a part like this right on paper, so the design came from trying several sizes at once: three tongue thicknesses, two lengths, and later two widths. The piece is about ten numbers. Two I measured: the slot, 15.5 by 4.8&nbsp;mm. One came from my photo, using the slot as a ruler: 5.1&nbsp;mm from the end of the slot to the edge of the door. One was a guess: the height, 3.2&nbsp;mm. The rest were choices: how far it slides, how far the tongue reaches past the door, how deep the grooves are. The one in the camera is 24.3&nbsp;mm long, with a 6.2&nbsp;mm tail, a 9&nbsp;mm knob and a 0.8&nbsp;mm tongue.</p>
+  <p>Nobody gets a part like this right on paper, so I printed guesses. The gap between the plastic and the metal plate was the big unknown, so the first plate held six latches: three tongue thicknesses by two lengths, with grooves on the knob to tell them apart. Six guesses on one plate take one trip to the printer.</p>
 
-  <p>Claude, an AI assistant, turned those numbers into the part. It did not use a drawing program. It wrote about a hundred lines of Python, with manifold3d to build the solid and trimesh to check it and save the STL, and it wrote the Bambu Studio file itself, with layer height, walls, infill and brim already set. Its first attempt was bigger, a whole new door drawn from photos found online. I never printed it: fitting a new door would have meant taking the camera apart. The latch alone did the job.</p>
-
-  <h2 id="test-set"><span class="num">04</span>Print a test set, not a part</h2>
-
-  <p>One measurement was a guess: the gap between the plastic and the metal plate. So the first print was six latches on one plate, three thicknesses by two lengths, with grooves on the knob to tell them apart. Six guesses on one plate take one trip to the printer.</p>
-
-  <h2 id="again"><span class="num">05</span>Try it, write down what is wrong, print again</h2>
-
-  <p>The first set worked, and it showed three mistakes. The part was a little narrow. The tail was too short, so it could fall out. And the long ones were too long.</p>
-
-  <p>The second set fixed them: wider, the short length only, and a tail three times longer, 6.2&nbsp;mm instead of 2. Six more parts. The one in the camera now is the thinnest and the widest: a 0.8&nbsp;mm tongue, 4.8&nbsp;mm wide, 24.3&nbsp;mm long, <b>about 0.2&nbsp;g of plastic</b>.</p>
+  <p>The first set worked, and it showed three mistakes. The part was a little narrow. The tail was too short, so it could fall out. And the long ones were too long. The second plate fixed them: two widths, the short length only, and a tail three times longer, 6.2&nbsp;mm instead of 2. Six more parts. The one in the camera now is the thinnest and the widest: a 0.8&nbsp;mm tongue, 4.8&nbsp;mm wide, 24.3&nbsp;mm long, <b>about 0.2&nbsp;g of plastic</b>.</p>
 
   <figure class="photo">
     <figcaption>After: the printed latch in the slot</figcaption>
@@ -142,9 +156,11 @@
     <p class="credit">Photo: Rafael Borja</p>
   </figure>
 
-  <h2 id="material-and-files"><span class="num">06</span>Material and files</h2>
+  <h2 id="the-pile"><span class="num">04</span>The pile of wood, 2026 edition</h2>
 
-  <p>I printed it in ABS on a Bambu Lab P2S, lying flat with the tongue on the bed: 0.1&nbsp;mm layers, three walls, solid, no supports, and a small brim. Trim the brim cleanly, because the width matters.</p>
+  <p>Dads save things. The piece of wood, the jar of odd screws, the cable for a device nobody remembers. The idea is always the same: one day, that is exactly what something will need. A 3D printer turns the idea around. I do not save the piece any more; I save the plastic, in piles of filament spools, and make the piece the day something breaks.</p>
+
+  <p>This one is ABS, printed on a Bambu Lab P2S, lying flat with the tongue on the bed: 0.1&nbsp;mm layers, three walls, solid, no supports, and a small brim. Trim the brim cleanly, because the width matters.</p>
 
   <div class="box">
     <div class="hd"><span>Print your own</span><span class="for">files</span></div>
@@ -155,11 +171,13 @@
     </div>
   </div>
 
-  <p>Now the bill. A new battery door would have cost me 45 US dollars, plus shipping, plus the wait. The fix took about 3&nbsp;grams of ABS, all twelve test latches and their brims included: about six cents, at Bambu Lab&rsquo;s list price of CA$18.99 a kilo. All I needed was an 899-dollar printer, 300 dollars of spools (the pile of wood, 2026 edition) and a 100-dollar Claude plan to make it all possible. &#x1F609; Maybe keeping that piece of wood was not such a bad dad idea after all.</p>
+  <p>Now the bill. A new battery door would have cost me 45 US dollars, plus shipping, plus the wait. The fix took about 3&nbsp;grams of ABS, all twelve test latches and their brims included: about six cents, at Bambu Lab&rsquo;s list price of CA$18.99 a kilo. All I needed was an 899-dollar printer, 300 dollars of spools and a 100-dollar Claude plan to make it all possible. &#x1F609; Maybe keeping that piece of wood was not such a bad dad idea after all.</p>
 
-  <h2 id="the-ai-part"><span class="num">07</span>Who did what</h2>
+  <h2 id="the-ai-part"><span class="num">05</span>How I did that</h2>
 
-  <p>I used Gemini Deep Research to look for references and diagrams of the part. Claude designed it, at home, in a conversation, and I was the hands: photos, measurements, printing, trying it in the camera. The idea of printing only the missing piece was mine; the shape, the grooves and the test sets were Claude&rsquo;s. It got things wrong too, starting with the whole door. The fit was found the old way: print it, try it, print again.</p>
+  <p>I used Gemini Deep Research to look for references and diagrams of the part. Claude, an AI assistant, designed it, at home, in a conversation, and I was the hands: photos, measurements, printing, trying it in the camera. The idea of printing only the missing piece was mine; the shape, the grooves and the test sets were Claude&rsquo;s.</p>
+
+  <p>It did not use a drawing program. It wrote about a hundred lines of Python, with manifold3d to build the solid and trimesh to check it and save the STL, and it wrote the Bambu Studio file itself, with layer height, walls, infill and brim already set. Its first attempt was bigger, a whole new door drawn from photos found online. I never printed it: fitting a new door would have meant taking the camera apart. The fit itself was found the old way: print it, try it, print again.</p>
 
 </div>
 </article>
