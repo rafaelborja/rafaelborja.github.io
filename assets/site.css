@@ -597,3 +597,5 @@ body[data-register="family"] footer{background:var(--surface)}
    pre-publish search finds it: an entry never ships with one of these. */
 .todo{margin:1.6rem 0 0;border:2px dashed #E0A800;border-radius:14px;background:#FFF8DC;color:#1F2A37;padding:.8rem 1rem;font-size:.9375rem}
 .todo b{display:block;font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+/* a process written as one line of steps joined by arrows */
+.box .steps{margin:0;line-height:1.9}

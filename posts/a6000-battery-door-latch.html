@@ -39,7 +39,7 @@
   <div class="wrap">
     <p class="kicker">Family &middot; build</p>
     <h1>Dad, you can throw out that piece of wood</h1>
-    <p class="standfirst">Every dad keeps a piece of wood for thirty years, because one day it will be exactly what something needs. Mine did. Then I got a Bambu Lab P2S, and it took my dad&rsquo;s habit of saving every piece of wood to another level. When my camera&rsquo;s battery door broke, I skipped the wait and the 30 dollars, and we had all the fun instead.</p>
+    <p class="standfirst">Every dad keeps a piece of wood for thirty years, because one day it will be exactly what something needs. I did. Then I got a Bambu Lab P2S, and the habit moved to a new gadget: the pile of wood became a pile of filament spools. When my camera&rsquo;s battery door broke, I skipped the wait and the 45 dollars, and we had all the fun instead.</p>
     <p class="byline"><span>4 December 2026</span><span>Montr&eacute;al</span><span data-meta></span>  <!-- reading time + figure count, filled in by site.js -->
       <span class="tags"><a href="../index.html#tag=3d-printing">3d-printing</a><a href="../index.html#tag=repair">repair</a></span></p>
   </div>
@@ -67,7 +67,7 @@
   <div class="box">
     <div class="hd"><span>The process</span><span class="for">five steps</span></div>
     <div class="bd">
-      <p><b>1.</b> Find the piece that broke. <b>2.</b> Measure the hole, not the part. <b>3.</b> Design the simplest piece that does the job. <b>4.</b> Print a test set, not a part. <b>5.</b> Try it, write down what is wrong, print again.</p>
+      <p class="steps">Find the piece that broke &rarr; Measure the hole, not the part &rarr; Design by trying &rarr; Print a test set, not a part &rarr; Try it, write down what is wrong, print again</p>
     </div>
   </div>
 
@@ -87,7 +87,7 @@
 
   <p>There was no old part to copy, so I measured the space it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers cost five dollars, the new basic tool of a dad who fixes everything in 2026. They were set to inches, so for a while it was 0.61 by 0.19. Photos gave the rest, roughly.</p>
 
-  <h2 id="simple"><span class="num">03</span>Design the simplest piece that does the job</h2>
+  <h2 id="simple"><span class="num">03</span>Designing by trying</h2>
 
   <p>One piece that drops in from outside, through the slot: a low tail, a raised knob, a low tongue. The tongue slides between the plastic of the door and the metal plate behind it, and goes under the lip of the camera body. Forward locks, back opens. No spring, no glue, no screws. Friction keeps it where I leave it.</p>
 
@@ -116,7 +116,7 @@
     <p class="fig-note">Hinge on the left, free edge on the right. The long tail stays under the plastic, so the part cannot fall out.</p>
   </figure>
 
-  <p>The piece is about ten numbers. Two I measured: the slot, 15.5 by 4.8&nbsp;mm. One came from my photo, using the slot as a ruler: 5.1&nbsp;mm from the end of the slot to the edge of the door. One was a guess: the height, 3.2&nbsp;mm. The rest were choices: how far it slides, how far the tongue reaches past the door, how deep the grooves are. The one in the camera is 24.3&nbsp;mm long, with a 6.2&nbsp;mm tail, a 9&nbsp;mm knob and a 0.8&nbsp;mm tongue.</p>
+  <p>Nobody gets a part like this right on paper, so the design came from trying several sizes at once: three tongue thicknesses, two lengths, and later two widths. The piece is about ten numbers. Two I measured: the slot, 15.5 by 4.8&nbsp;mm. One came from my photo, using the slot as a ruler: 5.1&nbsp;mm from the end of the slot to the edge of the door. One was a guess: the height, 3.2&nbsp;mm. The rest were choices: how far it slides, how far the tongue reaches past the door, how deep the grooves are. The one in the camera is 24.3&nbsp;mm long, with a 6.2&nbsp;mm tail, a 9&nbsp;mm knob and a 0.8&nbsp;mm tongue.</p>
 
   <p>Claude, an AI assistant, turned those numbers into the part. It did not use a drawing program. It wrote about a hundred lines of Python, with manifold3d to build the solid and trimesh to check it and save the STL, and it wrote the Bambu Studio file itself, with layer height, walls, infill and brim already set. Its first attempt was bigger, a whole new door drawn from photos found online. I never printed it: fitting a new door would have meant taking the camera apart. The latch alone did the job.</p>
 
@@ -155,7 +155,7 @@
     </div>
   </div>
 
-  <p>A camera that cost about US$650, back in service thanks to 0.2&nbsp;grams of plastic, and no piece of wood waited thirty years for it. Whatever breaks next, the steps are the same.</p>
+  <p>Now the bill. A new battery door would have cost me 45 US dollars, plus shipping, plus the wait. The fix took about 3&nbsp;grams of ABS, all twelve test latches and their brims included: about six cents, at Bambu Lab&rsquo;s list price of CA$18.99 a kilo. All I needed was an 899-dollar printer, 300 dollars of spools (the pile of wood, 2026 edition) and a 100-dollar Claude plan to make it all possible. &#x1F609; Maybe keeping that piece of wood was not such a bad dad idea after all.</p>
 
   <h2 id="the-ai-part"><span class="num">07</span>Who did what</h2>
 
@@ -174,6 +174,7 @@
 <section class="sources">
   <h2>Sources</h2>
   <ol>
+    <li>Bambu Lab Canada store, <a href="https://ca.store.bambulab.com/products/abs-filament">ABS</a>: &ldquo;MSRP: $18.99 CAD&rdquo; for a 1&nbsp;kg roll, read on 4 December 2026.</li>
     <li>Sony Electronics, press release of 12 February 2014, <a href="https://pbase.com/equipment/image/154557305">as reproduced on pbase</a>: the &alpha;6000 &ldquo;will be available in April 2014&rdquo; with the 16-50mm lens &ldquo;for about $800&rdquo; and &ldquo;as a body for about $650&rdquo;.</li>
     <li>guileman, <a href="https://grabcad.com/library/sony-a6000-1">SONY A6000</a>, GrabCAD: the 3D model of the camera behind the render.</li>
     <li>iFixit, <a href="https://www.ifixit.com/Guide/Sony+Alpha+ILCE-6000+battery+cover+plate+repair/109882">Sony Alpha ILCE-6000 battery cover plate repair</a>: how the original latch sits inside the door, under the clipped metal plate.</li>
