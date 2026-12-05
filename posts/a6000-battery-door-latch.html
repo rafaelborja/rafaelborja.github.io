@@ -39,7 +39,7 @@
   <div class="wrap">
     <p class="kicker">Family &middot; build</p>
     <h1>Dad, you can throw out that piece of wood</h1>
-    <p class="standfirst">Every dad keeps a piece of wood in the garage for thirty years, because one day it will be exactly what something needs. I have a 3D printer instead, and I make the piece the day something breaks. This time it was my camera&rsquo;s battery door, and the fix was 0.2 grams of plastic.</p>
+    <p class="standfirst">Every dad keeps a piece of wood for thirty years, because one day it will be exactly what something needs. Mine did. Then I got a Bambu Lab P2S, and it took my dad&rsquo;s habit of saving every piece of wood to another level. When my camera&rsquo;s battery door broke, I skipped the wait and the 30 dollars, and we had all the fun instead.</p>
     <p class="byline"><span>4 December 2026</span><span>Montr&eacute;al</span><span data-meta></span>  <!-- reading time + figure count, filled in by site.js -->
       <span class="tags"><a href="../index.html#tag=3d-printing">3d-printing</a><a href="../index.html#tag=repair">repair</a></span></p>
   </div>
@@ -59,10 +59,10 @@
   <figure class="photo">
     <figcaption>The camera: a Sony a6000</figcaption>
     <div class="fig-body"><img src="../assets/img/a6000-camera-model.png" alt="A 3D model of a Sony a6000 camera with its lens, seen from above at an angle" width="782" height="642" loading="lazy"></div>
-    <p class="credit">3D model: source to be confirmed</p>
+    <p class="credit">Render: Rafael Borja, from the 3D model &ldquo;SONY A6000&rdquo; by guileman on GrabCAD</p>
   </figure>
 
-  <div class="todo"><b>CHANGE-ME &middot; for Rafael</b>Where does this camera image come from? It needs a source and a licence before it goes online.</div>
+  <div class="todo"><b>CHANGE-ME &middot; for Rafael</b>GrabCAD&rsquo;s terms let you use another member&rsquo;s model &ldquo;for such user&rsquo;s own benefit and non-commercial, internal use&rdquo;. A public page may not count as internal use. Ask the author, or use a photo of your own camera.</div>
 
   <p>I did not want to open a working camera, and I was not going to buy a new one for a door. So I tried something else: print only the piece that broke. Here is the process, because it works for more than cameras.</p>
 
@@ -87,7 +87,7 @@
 
   <h2 id="the-hole"><span class="num">02</span>Measure the hole, not the part</h2>
 
-  <p>There was no old part to copy, so I measured the space it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers were set to inches, so for a while it was 0.61 by 0.19. Photos gave the rest, roughly.</p>
+  <p>There was no old part to copy, so I measured the space it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers cost five dollars, the new basic tool of a dad who fixes everything in 2026. They were set to inches, so for a while it was 0.61 by 0.19. Photos gave the rest, roughly.</p>
 
   <h2 id="simple"><span class="num">03</span>Design the simplest piece that does the job</h2>
 
@@ -118,7 +118,9 @@
     <p class="fig-note">Hinge on the left, free edge on the right. The long tail stays under the plastic, so the part cannot fall out.</p>
   </figure>
 
-  <p>The first attempt was bigger: a whole new door, drawn from photos found online. It was never printed. The missing piece was enough. I did not draw any of this myself; an AI did, and how it did it is at the end.</p>
+  <p>The piece is about ten numbers. Two I measured: the slot, 15.5 by 4.8&nbsp;mm. One came from my photo, using the slot as a ruler: 5.1&nbsp;mm from the end of the slot to the edge of the door. One was a guess: the height, 3.2&nbsp;mm. The rest were choices: how far it slides, how far the tongue reaches past the door, how deep the grooves are. The one in the camera is 24.3&nbsp;mm long, with a 6.2&nbsp;mm tail, a 9&nbsp;mm knob and a 0.8&nbsp;mm tongue.</p>
+
+  <p>Claude, an AI assistant, turned those numbers into the part. It did not use a drawing program. It wrote about a hundred lines of Python, with manifold3d to build the solid and trimesh to check it and save the STL, and it wrote the Bambu Studio file itself, with layer height, walls, infill and brim already set. Its first attempt was bigger, a whole new door drawn from photos found online. It was never printed; the missing piece was enough.</p>
 
   <h2 id="test-set"><span class="num">04</span>Print a test set, not a part</h2>
 
@@ -152,34 +154,24 @@
     <div class="hd"><span>Print your own</span><span class="for">files</span></div>
     <div class="bd">
       <p>The part: <a href="../assets/files/a6000-battery-door-latch/a6000-door-latch.3mf" download>Bambu Studio project (.3mf)</a> or <a href="../assets/files/a6000-battery-door-latch/a6000-door-latch.stl" download>STL</a>.</p>
-      <p>The second test set, six variants on one plate: <a href="../assets/files/a6000-battery-door-latch/a6000-door-latch-fit-test-set.3mf" download>fit test set (.3mf)</a>. Start there: I measured one camera, mine, and your gap may differ. Keep the thickest that still slides.</p>
+      <p>Also: a <a href="../assets/files/a6000-battery-door-latch/a6000-door-latch-fit-test-set.3mf" download>fit test set (.3mf)</a>, six variants on one plate.</p>
       <p>To fit it: door open, knob up, tongue toward the free edge. Tilt it in through the slot, push it fully forward until the tail drops in, then pull it back.</p>
     </div>
   </div>
 
   <p>A camera that cost about US$650, back in service thanks to 0.2&nbsp;grams of plastic, and no piece of wood waited thirty years for it. Whatever breaks next, the steps are the same.</p>
 
-  <h2 id="the-ai-part"><span class="num">07</span>How an AI designed the piece</h2>
+  <h2 id="the-ai-part"><span class="num">07</span>Who did what</h2>
 
-  <p>I did not draw this part. Claude, an AI assistant, designed it, at home, in a conversation. I was the hands: photos, measurements, printing, trying it in the camera. The idea of printing only the missing piece, one part that drops into the slot and slides to lock, was mine. The shape, the grooves and the test sets were the AI&rsquo;s.</p>
-
-  <p>It started by reading a repair guide on iFixit, to see how Sony&rsquo;s own latch sits inside the door. Then, instead of a drawing program, it wrote about a hundred lines of Python that build the part from about ten numbers. Two I measured: the slot, 15.5 by 4.8&nbsp;mm. One it estimated from my photo, using the slot as a ruler. One it guessed: the height. The rest it chose. The program saves a file my printer software opens directly, with layer height, walls, infill and brim already set; the printer and the filament are mine to pick.</p>
-
-  <p>Because the part is only numbers, a test set is cheap. On the first plate it varied the two numbers it was least sure of and laid out six versions side by side. The grooves on the knob are labels: two, three or four grooves for a tongue of 0.8, 1.1 or 1.4&nbsp;mm. When I reported back (a bit wider, a longer tail, the long ones too long), it changed those numbers and wrote the second plate.</p>
-
-  <p>It got things wrong too. Its first design, the whole new door, rested on dimensions guessed from photos online, and I never printed it. It misread the repair guide once. The fit itself was found the old way: print it, try it, print again.</p>
+  <p>I used Gemini Deep Research to look for references and diagrams of the part. Claude designed it, at home, in a conversation, and I was the hands: photos, measurements, printing, trying it in the camera. The idea of printing only the missing piece was mine; the shape, the grooves and the test sets were Claude&rsquo;s. It got things wrong too, starting with the whole door. The fit was found the old way: print it, try it, print again.</p>
 
 </div>
 </article>
 
 <div class="wrap">
 <aside class="box share" aria-label="Share this entry">
-  <div class="hd"><span>Discussion</span><span class="for">on LinkedIn</span></div>
+  <div class="hd"><span>Share</span><span class="for">this entry</span></div>
   <div class="bd">
-    <!-- Once Rafael has posted, put this first inside p.acts with the post's URN:
-    <a class="chipbtn" href="https://www.linkedin.com/feed/update/urn:li:share:CHANGE-ME" target="_blank" rel="noopener">React or comment on LinkedIn</a>
-    Link to the post; do not embed LinkedIn's iframe (it prints the profile headline on the page).
-    -->
     <p class="acts"><a class="chipbtn" href="https://www.linkedin.com/in/rafaelborja" target="_blank" rel="noopener">Follow on LinkedIn</a><a class="chipbtn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frafaelborja.github.io%2Fposts%2Fa6000-battery-door-latch.html" target="_blank" rel="noopener">Share on LinkedIn</a><button class="chipbtn" type="button" data-copy="https://rafaelborja.github.io/posts/a6000-battery-door-latch.html">Copy link</button></p>
   </div>
 </aside>
@@ -194,8 +186,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Written in Montr&eacute;al. Opinions are mine, not my employer's. Nothing here describes any system I work on.</p>
-    <p>Discussion happens on LinkedIn.</p>
+    <p>Written in Montr&eacute;al.</p>
     <div class="links">
       <a href="https://www.linkedin.com/in/rafaelborja">LinkedIn</a>
       <a href="https://github.com/rafaelborja">GitHub</a>
