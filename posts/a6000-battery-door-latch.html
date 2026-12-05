@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The dad who fixes everything got a 3D printer — Rafael Borja</title>
+<title>Dad, you can throw out that piece of wood — Rafael Borja</title>
 <meta name="description" content="When something small breaks, you can often print just the piece that broke. How I fixed the battery door of my Sony a6000, in five steps you can reuse: find the piece, measure the hole, keep it simple, print a test set, try and print again. Files included.">
 <meta name="author" content="Rafael Borja">
 <link rel="canonical" href="https://rafaelborja.github.io/posts/a6000-battery-door-latch.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rafael Borja — diário de bordo">
-<meta property="og:title" content="The dad who fixes everything got a 3D printer">
+<meta property="og:title" content="Dad, you can throw out that piece of wood">
 <meta property="og:description" content="The door was fine. The latch was gone. So I printed 0.2 grams of plastic.">
 <meta property="og:url" content="https://rafaelborja.github.io/posts/a6000-battery-door-latch.html">
 <meta property="og:image" content="https://rafaelborja.github.io/assets/og/a6000-battery-door-latch.png">
@@ -38,8 +38,8 @@
 <header class="masthead">
   <div class="wrap">
     <p class="kicker">Family &middot; build</p>
-    <h1>The dad who fixes everything got a 3D printer</h1>
-    <p class="standfirst">Dads have always fixed things with tape, glue and whatever was in the drawer. This one has a 3D printer. When my camera&rsquo;s battery door stopped closing, the fix was 0.2 grams of plastic. Here is how it went, step by step, so you can try it on whatever breaks next in your house.</p>
+    <h1>Dad, you can throw out that piece of wood</h1>
+    <p class="standfirst">Every dad keeps a piece of wood in the garage for thirty years, because one day it will be exactly what something needs. I have a 3D printer instead, and I make the piece the day something breaks. This time it was my camera&rsquo;s battery door, and the fix was 0.2 grams of plastic.</p>
     <p class="byline"><span>4 December 2026</span><span>Montr&eacute;al</span><span data-meta></span>  <!-- reading time + figure count, filled in by site.js -->
       <span class="tags"><a href="../index.html#tag=3d-printing">3d-printing</a><a href="../index.html#tag=repair">repair</a></span></p>
   </div>
@@ -118,7 +118,7 @@
     <p class="fig-note">Hinge on the left, free edge on the right. The long tail stays under the plastic, so the part cannot fall out.</p>
   </figure>
 
-  <p>My first idea was bigger: a whole new door, drawn from photos found online. It was never printed. The missing piece was enough.</p>
+  <p>The first attempt was bigger: a whole new door, drawn from photos found online. It was never printed. The missing piece was enough. I did not draw any of this myself; an AI did, and how it did it is at the end.</p>
 
   <h2 id="test-set"><span class="num">04</span>Print a test set, not a part</h2>
 
@@ -157,11 +157,17 @@
     </div>
   </div>
 
-  <p>A camera that cost about US$650, back in service thanks to 0.2&nbsp;grams of plastic. Whatever breaks next, the steps are the same.</p>
+  <p>A camera that cost about US$650, back in service thanks to 0.2&nbsp;grams of plastic, and no piece of wood waited thirty years for it. Whatever breaks next, the steps are the same.</p>
 
-  <h2 id="the-ai-part"><span class="num">07</span>Made with an AI assistant</h2>
+  <h2 id="the-ai-part"><span class="num">07</span>How an AI designed the piece</h2>
 
-  <p>I did this at home with Claude, an AI assistant. I sent photos and caliper readings, it wrote the script that draws the part, I printed, tried it in the camera and reported back. The idea of printing only the missing piece was mine. It came after the whole-door drawing.</p>
+  <p>I did not draw this part. Claude, an AI assistant, designed it, at home, in a conversation. I was the hands: photos, measurements, printing, trying it in the camera.</p>
+
+  <p>It started by reading a repair guide on iFixit, to see how Sony&rsquo;s own latch sits inside the door. Then, instead of a drawing program, it wrote a short program that builds the part from a handful of numbers: the width of the slot, the thickness of the tongue, the length of the tail. The program saves a file my printer software opens directly, with the print settings already in it.</p>
+
+  <p>Because the part is only numbers, a test set costs nothing to make. For the first plate it changed the numbers it was unsure of and put six versions side by side, with grooves on the knob to tell them apart. When I reported back (a bit wider, a longer tail, the long ones too long), it changed those numbers and wrote the second plate.</p>
+
+  <p>The idea of printing only the missing piece was mine. It came after the AI&rsquo;s first try, the whole new door, which I never printed.</p>
 
 </div>
 </article>
