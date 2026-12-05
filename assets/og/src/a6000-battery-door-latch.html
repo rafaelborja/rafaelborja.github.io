@@ -1,0 +1,69 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- FAMILY register poster: white squared paper, coloured pencil, handwriting (CLAUDE.md, family register).
+     Share image and top image for the entry. Rendered by tools/og_card.py at 1200x627. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Public+Sans:wght@600;700&family=Roboto+Mono:wght@500&display=swap">
+<style>
+*{box-sizing:border-box} html,body{margin:0}
+body{width:1200px;height:627px;overflow:hidden;position:relative;color:#1F2A37;
+  font-family:"Public Sans",system-ui,sans-serif;background-color:#FFFFFF;
+  background-image:
+    linear-gradient(#E3ECF2 1.5px, transparent 1.5px),
+    linear-gradient(90deg, #E3ECF2 1.5px, transparent 1.5px);
+  background-size:33px 33px;background-position:-1px 16px}
+.margin{position:absolute;left:556px;top:0;bottom:0;width:0;border-left:2px solid #EFB8AA}
+.scene{position:absolute;left:24px;top:30px;width:520px;height:567px}
+.copy{position:absolute;left:596px;top:44px;right:40px;font-family:"Caveat",cursive;font-weight:700;
+  font-size:98px;line-height:.98;letter-spacing:-.005em}
+.copy p{margin:0}
+.copy .q span{background:linear-gradient(transparent 12%, #FFE066 12%, #FFE066 92%, transparent 92%);
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 10px;margin-left:-10px}
+.foot{position:absolute;left:598px;bottom:40px;right:40px;font:700 30px/1.2 "Public Sans",system-ui,sans-serif;letter-spacing:-.01em}
+.foot small{display:block;font:500 15px "Roboto Mono",monospace;letter-spacing:.14em;color:#5E6B78;margin-bottom:8px}
+</style>
+<div class="margin"></div>
+<svg class="scene" viewBox="0 0 520 567" role="img" aria-label="A coloured-pencil sketch: a camera battery door with an empty slot, and a small dark printed latch about to drop into it">
+  <defs>
+    <filter id="wob" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="567">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="wob2" filterUnits="userSpaceOnUse" x="0" y="0" width="520" height="567">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="23" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <pattern id="hatchD" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+      <rect width="9" height="9" fill="#D5DCE2"/><line x1="0" y1="4" x2="9" y2="4" stroke="#AAB5BF" stroke-width="4"/>
+    </pattern>
+    <pattern id="hatchP" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <rect width="8" height="8" fill="#3B4754"/><line x1="0" y1="4" x2="8" y2="4" stroke="#1F2A37" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <!-- the door, seen from outside: free edge on top, hinge at the bottom -->
+  <g filter="url(#wob)" stroke="#4A5560" stroke-width="6" stroke-linejoin="round">
+    <rect x="96" y="486" width="70" height="26" rx="8" fill="#AAB5BF"/>
+    <rect x="262" y="486" width="70" height="26" rx="8" fill="#AAB5BF"/>
+    <path d="M 82 232 H 318 Q 384 232 384 298 V 490 H 48 V 266 Q 48 232 82 232 Z" fill="url(#hatchD)"/>
+    <rect x="186" y="280" width="46" height="144" rx="22" fill="#FFFFFF"/>
+  </g>
+  <!-- blue pen: where the part goes -->
+  <g filter="url(#wob2)" stroke="#2456A6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 392 196 C 330 196 236 190 212 262" stroke-width="5" stroke-dasharray="14 11"/>
+    <path d="M 196 244 L 211 268 L 232 250" stroke-width="5"/>
+  </g>
+  <!-- the printed latch: tail, knob with two grooves, tongue -->
+  <g filter="url(#wob)" transform="rotate(24 430 120)">
+    <rect x="408" y="12" width="44" height="216" rx="5" fill="url(#hatchP)" stroke="#1F2A37" stroke-width="5"/>
+    <rect x="408" y="66" width="44" height="80" rx="9" fill="#1F2A37" stroke="#1F2A37" stroke-width="5"/>
+    <line x1="414" y1="93" x2="446" y2="93" stroke="#8D99A5" stroke-width="5" stroke-linecap="round"/>
+    <line x1="414" y1="119" x2="446" y2="119" stroke="#8D99A5" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="250" y="78" font-family="Caveat, cursive" font-weight="700" font-size="46" fill="#2456A6">24 mm</text>
+  <text x="250" y="122" font-family="Caveat, cursive" font-weight="700" font-size="46" fill="#2456A6">0.2 g</text>
+</svg>
+<div class="copy">
+  <p>Door: fine.</p>
+  <p>Latch: gone.</p>
+  <p class="q"><span>Print one?</span></p>
+</div>
+<div class="foot"><small>FAMILY &middot; BUILD</small>Dad, you can throw out that piece of wood</div>
