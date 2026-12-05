@@ -62,7 +62,7 @@
     <p class="credit">Render from the 3D model <a href="https://grabcad.com/library/sony-a6000-1">&ldquo;SONY A6000&rdquo; by guileman on GrabCAD</a></p>
   </figure>
 
-  <p>I did not want to open a working camera, and I was not going to buy a new one for a door. So I tried something else: print only the piece that broke. Here is how it went, because it works for more than cameras.</p>
+  <p>I did not want to open a working camera, and I was not going to buy a new one for a door. So I tried something else and printed only the piece that broke. The same steps work for more than cameras.</p>
 
   <figure>
     <figcaption>Fig 1 &mdash; the process</figcaption>
@@ -95,7 +95,7 @@
 
   <h2 id="the-piece"><span class="num">01</span>No solution available</h2>
 
-  <p>First, the grown-up way: buy the part. The door itself was fine, hinge and spring still in place. Only the small sliding latch in the middle of it was gone, with a chip of the rim. Sony&rsquo;s latch is a slider with a spring, held inside the door under a clipped-on metal plate, and nobody sells it on its own. What you can buy is the whole door, and fitting one means taking the camera apart. A printable model of the latch? None either.</p>
+  <p>First I tried the grown-up way and looked for the part. The door itself was fine, hinge and spring still in place. Only the small sliding latch in the middle of it was gone, with a chip of the rim. Sony&rsquo;s latch is a slider with a spring, held inside the door under a clipped-on metal plate, and nobody sells it on its own. What you can buy is the whole door, and fitting one means taking the camera apart. There was no printable model of the latch either.</p>
 
   <figure class="photo">
     <figcaption>Before: the slot where the latch used to be</figcaption>
@@ -107,7 +107,7 @@
 
   <h2 id="the-hole"><span class="num">02</span>Measure the hole: there is always a solution</h2>
 
-  <p>No old part to copy? Measure the hole it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers cost five dollars, part of the new Daddy&rsquo;s fix-it-all kit in 2026. They were set to inches, so for a while it was 0.61 by 0.19.</p>
+  <p>With no old part to copy, I measured the hole it left. The slot is <b>15.5 by 4.8&nbsp;mm</b>. My calipers cost five dollars, part of the new Daddy&rsquo;s fix-it-all kit in 2026. They were set to inches, so for a while it was 0.61 by 0.19.</p>
 
   <p>The rest came from photos. Using the slot as a ruler, the end of the slot is 5.1&nbsp;mm from the edge of the door. The height, 3.2&nbsp;mm, was a guess. Everything else is a choice: how far the latch slides, how far it reaches past the door, how deep the grooves are. About ten numbers in all, and a hole is easier to measure than a part you no longer have.</p>
 
@@ -158,7 +158,7 @@
 
   <h2 id="the-pile"><span class="num">04</span>The pile of wood, 2026 edition</h2>
 
-  <p>Dads save things. The piece of wood, the jar of odd screws, the cable for a device nobody remembers. The idea is always the same: one day, that is exactly what something will need. A 3D printer turns the idea around. I do not save the piece any more; I save the plastic, in piles of filament spools, and make the piece the day something breaks.</p>
+  <p>Dads save things. The piece of wood, the jar of odd screws, the cable for a device nobody remembers. The idea is always that one day it will be what something needs. A 3D printer turns the idea around. I do not save the piece any more; I save the plastic, in piles of filament spools, and make the piece the day something breaks.</p>
 
   <p>This one is ABS, printed on a Bambu Lab P2S, lying flat with the tongue on the bed: 0.1&nbsp;mm layers, three walls, solid, no supports, and a small brim. Trim the brim cleanly, because the width matters.</p>
 
@@ -171,13 +171,13 @@
     </div>
   </div>
 
-  <p>Now the bill. A new battery door would have cost me 45 US dollars, plus shipping, plus the wait. The fix took about 3&nbsp;grams of ABS, all twelve test latches and their brims included: about six cents, at Bambu Lab&rsquo;s list price of CA$18.99 a kilo. All I needed was an 899-dollar printer, 300 dollars of spools and a 100-dollar Claude plan to make it all possible. &#x1F609; Maybe keeping that piece of wood was not such a bad dad idea after all.</p>
+  <p>Now the bill. A new battery door would have cost me 45 US dollars, plus shipping, plus the wait. The fix took about 3&nbsp;grams of ABS, all twelve test latches and their brims included, which comes to about six cents. All I needed was an 899-dollar printer, 300 dollars of spools and a 100-dollar Claude plan to make it all possible. &#x1F609; Maybe keeping that piece of wood was not such a bad dad idea after all.</p>
 
   <h2 id="the-ai-part"><span class="num">05</span>How I did that</h2>
 
   <p>I used Gemini Deep Research to look for references and diagrams of the part. Claude, an AI assistant, designed it, at home, in a conversation, and I was the hands: photos, measurements, printing, trying it in the camera. The idea of printing only the missing piece was mine; the shape, the grooves and the test sets were Claude&rsquo;s.</p>
 
-  <p>It did not use a drawing program. It wrote about a hundred lines of Python, with manifold3d to build the solid and trimesh to check it and save the STL, and it wrote the Bambu Studio file itself, with layer height, walls, infill and brim already set. Its first attempt was bigger, a whole new door drawn from photos found online. I never printed it: fitting a new door would have meant taking the camera apart. The fit itself was found the old way: print it, try it, print again.</p>
+  <p>It did not use a drawing program. It wrote about a hundred lines of Python, with manifold3d to build the solid and trimesh to check it and save the STL, and it wrote the Bambu Studio file itself, with layer height, walls, infill and brim already set. Its first attempt was bigger, a whole new door drawn from photos found online. I never printed it, because fitting a new door would have meant taking the camera apart. The fit itself was found the old way, by printing, trying and printing again.</p>
 
 </div>
 </article>
